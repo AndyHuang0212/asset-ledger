@@ -1,0 +1,14 @@
+﻿# 資產總帳要用哪個瀏覽器開視窗（改完存檔，下次開啟 AssetLedger 時生效）
+#
+# 在最後一行填入下列其中一個：
+#   chrome    Google Chrome
+#   edge      Microsoft Edge
+#   brave     Brave
+#   default   系統預設瀏覽器（以一般分頁開啟）
+# 也可以填瀏覽器執行檔的完整路徑，例如：
+#   C:\PortableApps\GoogleChromePortable\App\Chrome-bin\chrome.exe
+#
+# 以 # 開頭的行會被忽略。這個檔案不存在或留空時，依 Chrome → Edge → Brave 的順序尋找。
+# 指定的瀏覽器找不到時，也會改用這個順序。
+
+chrome

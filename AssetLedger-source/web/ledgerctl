@@ -1,0 +1,184 @@
+#!/usr/bin/env bash
+# 資產總帳網站版管理指令
+set -euo pipefail
+ALLOW=/etc/assetledger/allowed_emails.txt
+DATA=/var/lib/assetledger
+ENV=/etc/assetledger/ledger.env
+BACKUPS=/var/backups/assetledger
+
+need_root() { [ "$(id -u)" -eq 0 ] || exec sudo "$0" "$@"; }
+norm() { printf '%s' "$1" | tr 'A-Z' 'a-z' | tr -d ' \r'; }
+valid() { [[ "$1" =~ ^[^@[:space:]]+@[^@[:space:]]+\.[a-z]{2,}$ ]] || { echo "Email 格式不對：$1"; return 1; }; }
+# 白名單裡實際生效的帳號（去掉 \r、空白、註解）
+clean() { tr -d '\r' < "$ALLOW" | sed 's/#.*//;s/^[[:space:]]*//;s/[[:space:]]*$//' | tr 'A-Z' 'a-z'; }
+entries() { clean | grep '@' | grep -v '^!' || true; }
+blocks()  { clean | grep '^!.*@' | sed 's/^![[:space:]]*//' || true; }
+# 不用 grep -q：搭配 pipefail 時 grep 提早結束會讓前面的指令收到 SIGPIPE，整條判斷變成「否」
+is_open() { clean | grep -x '\*' >/dev/null; }
+# 刪掉符合條件的行（比對時忽略大小寫、空白與註解）；$1 = 要刪的內容（例如 *、!a@b.com、a@b.com）
+drop_line() { tr -d '\r' < "$ALLOW" | awk -v e="$1" '{ l=tolower($0); sub(/#.*/,"",l); gsub(/[ \t]/,"",l); if (l!=e) print }' | rewrite_allow; }
+add_line()  { { tr -d '\r' < "$ALLOW" | sed -e '$a\'; echo "$1"; } | rewrite_allow; }
+# 整個檔案改好再一次換上，權限不變
+rewrite_allow() {
+  local tmp; tmp=$(mktemp "$ALLOW.XXXXXX")
+  cat > "$tmp"
+  chown --reference="$ALLOW" "$tmp"; chmod --reference="$ALLOW" "$tmp"
+  mv -f "$tmp" "$ALLOW"
+}
+
+usage() {
+cat <<'EOF'
+資產總帳網站版管理
+
+  ledgerctl list                    登入模式、白名單、封鎖名單與已登入過的帳號
+  ledgerctl allow 帳號@gmail.com     加入白名單（可一次多個）
+  ledgerctl deny  帳號@gmail.com     移出白名單，對方立即被登出
+  ledgerctl open                    開放所有 Google 帳號登入（白名單暫時不用）
+  ledgerctl close                   恢復成只有白名單能登入
+  ledgerctl block 帳號@gmail.com     封鎖帳號，開放模式下也不能登入，並立即登出
+  ledgerctl unblock 帳號@gmail.com   解除封鎖
+  ledgerctl status                  服務狀態與網址
+  ledgerctl log [-f]                最近的紀錄（-f 持續顯示，Ctrl+C 離開）
+  ledgerctl restart                 重新啟動
+  ledgerctl backup [--copy]         立即備份；加 --copy 另存一份到你的家目錄，方便下載
+  ledgerctl backups                 列出備份檔（新的在前）
+  ledgerctl restore 檔案.tar.gz      從備份還原全部資料（會先自動備份目前資料；加 --yes 不再詢問）
+  ledgerctl vm-menu                 給 vm 的管理選單（vm 按 w → 這個網站）
+EOF
+}
+
+cmd=${1:-help}; shift || true
+case "$cmd" in
+  list)
+    need_root list "$@"
+    if is_open; then echo "【登入模式】開放：任何 Google 帳號都能登入（ledgerctl close 可恢復白名單）"
+    else echo "【登入模式】白名單：只有下列帳號能登入（ledgerctl open 可開放所有人）"; fi
+    echo; echo "【白名單】"; entries | sed 's/^/  /'; [ -n "$(entries)" ] || echo "  （空的）"
+    if [ -n "$(blocks)" ]; then echo; echo "【封鎖名單】"; blocks | sed 's/^/  /'; fi
+    echo; echo "【登入過的帳號】"
+    if [ -f "$DATA/users/index.json" ]; then
+      python3 - "$DATA" <<'PY'
+import json,os,sys
+d=sys.argv[1];idx=json.load(open(os.path.join(d,'users','index.json')))
+for sub,u in sorted(idx.items(),key=lambda x:x[1].get('lastLogin',''),reverse=True):
+    f=os.path.join(d,'users',sub+'.json');size=os.path.getsize(f) if os.path.exists(f) else 0
+    try: n=len(json.load(open(f)).get('txns',[])) if size else 0
+    except Exception: n='?'
+    print(f"  {u.get('email',''):<34} 最後登入 {u.get('lastLogin','')[:16].replace('T',' ')}  交易 {n} 筆")
+PY
+    else echo "  （還沒有人登入）"; fi ;;
+  allow)
+    need_root allow "$@"; [ $# -ge 1 ] || { usage; exit 1; }
+    for e in "$@"; do
+      e=$(norm "$e"); valid "$e" || continue
+      if entries | grep -qxF "$e"; then echo "已在白名單：$e"
+      else add_line "$e"; echo "已加入：$e"; fi
+      if blocks | grep -qxF "$e"; then echo "  注意：$e 也在封鎖名單，要先 ledgerctl unblock $e"; fi
+    done ;;
+  deny)
+    need_root deny "$@"; [ $# -ge 1 ] || { usage; exit 1; }
+    for e in "$@"; do
+      e=$(norm "$e")
+      if entries | grep -qxF "$e"; then
+        drop_line "$e"
+        echo "已移除：$e（資料保留，重新加入即可恢復，但要重新登入）"
+      else echo "不在白名單：$e"; fi
+      if is_open; then echo "  注意：目前是開放模式，$e 仍能登入；要擋掉請用 ledgerctl block $e"; fi
+    done ;;
+  open)
+    need_root open
+    if is_open; then echo "已經是開放模式"
+    else add_line '*'; echo "已開放：任何 Google 帳號都能登入，約 2 秒內生效。"
+      echo "（白名單保留著，ledgerctl close 可恢復；要擋特定帳號用 ledgerctl block）"; fi ;;
+  close)
+    need_root close
+    if is_open; then drop_line '*'; echo "已恢復白名單模式：不在白名單的帳號約 2 秒內會被登出。"
+    else echo "本來就是白名單模式"; fi ;;
+  block)
+    need_root block "$@"; [ $# -ge 1 ] || { usage; exit 1; }
+    for e in "$@"; do
+      e=$(norm "$e"); valid "$e" || continue
+      if blocks | grep -qxF "$e"; then echo "已在封鎖名單：$e"
+      else add_line "!$e"; echo "已封鎖：$e（立即登出；資料保留）"; fi
+    done ;;
+  unblock)
+    need_root unblock "$@"; [ $# -ge 1 ] || { usage; exit 1; }
+    for e in "$@"; do
+      e=$(norm "$e")
+      if blocks | grep -qxF "$e"; then drop_line "!$e"; echo "已解除封鎖：$e"
+      else echo "不在封鎖名單：$e"; fi
+    done ;;
+  status)
+    need_root status
+    url=$(grep -m1 '^PUBLIC_URL=' "$ENV" | cut -d= -f2- | tr -d '\r')
+    printf '網址：%s\n' "$url"
+    printf '資產總帳：%s\n' "$(systemctl is-active assetledger || true)"
+    printf 'Caddy  ：%s\n' "$(systemctl is-active caddy || true)"
+    if curl -fs --max-time 5 -o /dev/null "$url/login"; then echo "HTTPS ：正常"; else echo "HTTPS ：連不到（看 ledgerctl log 或 sudo journalctl -u caddy -n 30）"; fi
+    printf '資料量：%s\n' "$(du -sh "$DATA" | cut -f1)"
+    ls -1t "$BACKUPS" 2>/dev/null | head -1 | sed "s|^|最新備份：$BACKUPS/|" || true ;;
+  vm-menu)
+    # vm 的網站程式選單規格：tab 分隔；status 摘要／item 名稱 動作 參數 說明（| 換行） 清單參數
+    need_root vm-menu
+    users=$(python3 -c 'import json,sys; print(len(json.load(open(sys.argv[1]))))' "$DATA/users/index.json" 2>/dev/null || echo 0)
+    if is_open; then mode="開放登入"; else mode="白名單 $(entries | grep -c . || true) 人"; fi
+    T=$'\t'
+    echo "status${T}${mode}，帳號 ${users} 個"
+    echo "item${T}資料與備份（資料量、最新備份、HTTPS）${T}show${T}status"
+    echo "item${T}帳號清單（登入模式、白名單、封鎖、登入過的帳號）${T}show${T}list"
+    if is_open; then
+      echo "item${T}改回只有白名單能登入${T}confirm${T}close${T}不在白名單的人約 2 秒內會被登出（資料保留）。"
+    else
+      echo "item${T}開放所有 Google 帳號登入${T}confirm${T}open${T}任何 Google 帳號都能登入，每個人只看得到自己的資料。|白名單會保留，可以再改回來；要擋特定帳號用「封鎖帳號」。"
+    fi
+    echo "item${T}加入白名單${T}input${T}allow${T}加入白名單：輸入 Gmail（多個用空白分開）"
+    echo "item${T}移出白名單${T}input${T}deny${T}移出白名單：輸入 Gmail"
+    echo "item${T}封鎖帳號（開放登入時也擋）${T}input${T}block${T}封鎖：輸入 Gmail"
+    echo "item${T}解除封鎖${T}input${T}unblock${T}解除封鎖：輸入 Gmail"
+    echo "item${T}立即備份${T}run${T}backup"
+    echo "item${T}從備份還原${T}pick${T}restore {} --yes${T}用 {} 取代「所有人」目前的資料？|還原前會先自動備份目前的資料，選錯還能再還原回來。${T}backups"
+    echo "item${T}重新設定網域、Google 用戶端${T}install${T}--reconfigure${T}會重新詢問網域、Google 用戶端 ID／密鑰、可以登入的帳號，資料都會保留。|改網域時，Google 用戶端的重新導向 URI 也要跟著改。" ;;
+  backups)
+    need_root backups
+    ls -1t "$BACKUPS"/assetledger-*.tar.gz 2>/dev/null || true ;;
+  log)
+    need_root log "$@"
+    if [ "${1:-}" = "-f" ]; then journalctl -u assetledger -f; else journalctl -u assetledger -n 40 --no-pager; fi ;;
+  restart)
+    need_root restart; systemctl restart assetledger && echo "已重新啟動" ;;
+  backup)
+    need_root backup "$@"
+    f=$(/var/www/assetledger/backup.sh); echo "已備份：$f"
+    if [ "${1:-}" = "--copy" ]; then
+      owner=${SUDO_USER:-ubuntu}; home=$(getent passwd "$owner" | cut -d: -f6)
+      dest="$home/$(basename "$f")"
+      # 以該使用者身分寫入，避免 root 寫進別人可控制的資料夾
+      sudo -u "$owner" sh -c 'umask 077; set -C; cat > "$1"' _ "$dest" < "$f"
+      echo "已複製到：$dest（內含所有人的資料，下載後請刪除）"
+    fi ;;
+  restore)
+    need_root restore "$@"; f=${1:-}; [ -f "$f" ] || { echo "用法：ledgerctl restore 備份檔.tar.gz [--yes]"; exit 1; }
+    # 解在資料夾旁邊（同一個檔案系統），之後的 mv 才是瞬間完成的改名
+    tmp=$(mktemp -d "$DATA.restore.XXXXXX")
+    trap 'rm -rf "$tmp"' EXIT
+    # 先解開、檢查，確認沒問題才停服務
+    if ! tar -xzf "$f" -C "$tmp" 2>/dev/null || [ ! -d "$tmp/assetledger/users" ]; then
+      echo "備份檔損壞或格式不對，沒有做任何變更"; exit 1
+    fi
+    if [ "${2:-}" != "--yes" ]; then
+      read -r -p "會用 $f 取代所有人的目前資料，確定？輸入 yes：" a; [ "$a" = "yes" ] || { echo "已取消"; exit 0; }
+    fi
+    cur=$(/var/www/assetledger/backup.sh); echo "目前資料已先備份到：$cur"
+    systemctl stop assetledger
+    # 中途失敗（例如硬碟滿了）：把原本的資料搬回來再啟動
+    # 新資料不完整（例如 chown 失敗）時也要換回舊資料，所以用 $DATA.old 在不在判斷
+    trap 'if [ -d "$DATA.old" ]; then rm -rf "$DATA"; mv "$DATA.old" "$DATA"; fi; systemctl start assetledger; rm -rf "$tmp"' EXIT
+    rm -rf "$DATA.old"; mv "$DATA" "$DATA.old"
+    mv "$tmp/assetledger" "$DATA"; chown -R assetledger:assetledger "$DATA"; chmod 700 "$DATA"
+    trap 'systemctl start assetledger; rm -rf "$tmp"' EXIT   # 新資料已就位，之後失敗也不再換回
+    rm -rf "$DATA.old"
+    systemctl start assetledger; trap 'rm -rf "$tmp"' EXIT
+    sleep 1
+    if curl -fs --max-time 5 -o /dev/null http://127.0.0.1:8780/healthz; then echo "已還原並重新啟動"; else echo "已還原，但服務沒有回應，請看 ledgerctl log"; fi ;;
+  help|-h|--help|*) usage ;;
+esac

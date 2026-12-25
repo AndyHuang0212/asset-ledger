@@ -1,0 +1,31 @@
+# 金鑰與密碼
+*.key
+*.ppk
+*.pem
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.env
+client_secret*.json
+secret*.txt
+allowed_emails.txt
+vm.conf
+
+# 資產總帳的個人資料
+data/
+AssetLedger-data/
+portfolio_data*.json
+資產總帳-*.json
+*.log
+
+# 備份（所有使用者的資料）
+*.tar.gz
+
+# 暫存檔
+__pycache__/
+*.pyc
+*.tmp
+~$*
+.DS_Store
+Thumbs.db
+desktop.ini

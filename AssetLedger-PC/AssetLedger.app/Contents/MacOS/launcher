@@ -1,0 +1,3 @@
+#!/bin/sh
+DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ "$(uname -m)" = "arm64" ]; then exec "$DIR/ledger-arm64" "$@"; else exec "$DIR/ledger-amd64" "$@"; fi
