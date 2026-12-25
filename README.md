@@ -1,5 +1,7 @@
 # 資產總帳 (Asset Ledger)
 
+繁體中文 | [English](README.en.md)
+
 記錄股票、加密貨幣與現金的記帳工具，行情來自 Yahoo Finance。有電腦可攜版和網站版，兩者資料格式相同。
 
 > 文件中的 `203.0.113.10`、`my-ledger.example.com` 都是範例，請換成你自己的 IP 和網域。
