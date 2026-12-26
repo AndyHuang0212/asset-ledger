@@ -28,7 +28,16 @@
 
 ## 電腦版
 
-把 `AssetLedger-PC/` 複製到電腦或隨身碟，開啟對應系統的程式即可，不用安裝。資料存在旁邊的 `data/` 資料夾，備份時複製它就好。瀏覽器選擇、macOS 與 Windows 第一次開啟的處理方式，請看 [`AssetLedger-PC/README.txt`](AssetLedger-PC/README.txt)。
+1. 把 `AssetLedger-PC/` 複製到電腦或隨身碟，不用安裝。
+2. 開啟對應系統的程式：
+
+| 系統 | 程式 |
+|---|---|
+| Windows | `AssetLedger.exe` |
+| macOS | `AssetLedger.app` |
+| Linux | `AssetLedger-linux` |
+
+資料存在程式旁邊的 `data/` 資料夾，備份時複製它就好。瀏覽器選擇、macOS 與 Windows 第一次開啟的處理方式，請看 [`AssetLedger-PC/README.txt`](AssetLedger-PC/README.txt)。
 
 ## 網站版
 

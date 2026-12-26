@@ -30,7 +30,16 @@ A bookkeeping tool for tracking stocks, cryptocurrencies, and cash, with market 
 
 ## Desktop Version
 
-Copy `AssetLedger-PC/` to your computer or a USB drive and open the program for your system. No installation is needed. Data is stored in the `data/` folder next to it, so copying that folder is all you need to do for a backup. For browser selection and how to open the app for the first time on macOS and Windows, see [`AssetLedger-PC/README.txt`](AssetLedger-PC/README.txt) (in Chinese).
+1. Copy `AssetLedger-PC/` to your computer or a USB drive. No installation is needed.
+2. Open the program for your system:
+
+| System | Program |
+|---|---|
+| Windows | `AssetLedger.exe` |
+| macOS | `AssetLedger.app` |
+| Linux | `AssetLedger-linux` |
+
+Data is stored in the `data/` folder next to the program, so copying that folder is all you need to do for a backup. For browser selection and how to open the app for the first time on macOS and Windows, see [`AssetLedger-PC/README.txt`](AssetLedger-PC/README.txt) (in Chinese).
 
 ## Web Version
 

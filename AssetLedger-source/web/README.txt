@@ -7,7 +7,7 @@
 2. Oracle 安全清單新增 TCP 80、443 兩條輸入規則
 3. Google Cloud 建「網頁應用程式」OAuth 用戶端，
    重新導向 URI：https://你的子網域.duckdns.org/auth/callback，然後發布應用程式
-4. 把這個 assetledger 資料夾放進隨身碟上 vm.bat 旁邊的 web 資料夾（web\assetledger），
+4. 把這個 assetledger 資料夾放進 vm.bat 旁邊的 web 資料夾（web\assetledger），
    點兩下 vm.bat 選 4，它會先傳到 VM 的 ~/web-inbox，再放進 ~/web/assetledger
 5. 開 vm 按 w → assetledger（尚未安裝）：輸入網域、用戶端 ID、密鑰、可以登入的 Gmail（輸入 * 開放所有人）
 6. 開 https://你的子網域.duckdns.org 用 Google 登入
