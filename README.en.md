@@ -4,21 +4,7 @@
 
 A bookkeeping tool for tracking stocks, cryptocurrencies, and cash, with market data from Yahoo Finance. It comes as a portable desktop version and a web version, and both use the same data format.
 
-> `203.0.113.10` and `my-ledger.example.com` in this document are examples. Replace them with your own IP and domain.
->
-> The app's interface is in Traditional Chinese. Where this document refers to an on-screen label, the original text is shown in parentheses.
-
-## Table of Contents
-
-- [What's Included](#whats-included)
-- [Desktop Version](#desktop-version)
-- [Web Version](#web-version)
-- [Moving Your Data](#moving-your-data)
-- [Building from Source](#building-from-source)
-- [Troubleshooting](#troubleshooting)
-- [Security Notes](#security-notes)
-- [License](#license)
-- [Third-Party Software](#third-party-software)
+> `my-ledger.example.com` is an example; replace it with your own domain. The interface is in Traditional Chinese, so on-screen labels are shown in parentheses.
 
 ## What's Included
 
@@ -26,18 +12,11 @@ A bookkeeping tool for tracking stocks, cryptocurrencies, and cash, with market 
 |---|---|
 | `AssetLedger-PC/` | Portable desktop version (Windows / macOS / Linux) |
 | `web/assetledger/` | Web version installer files (Linux ARM64 / x86-64) |
-| `AssetLedger-source/` | Source code and build instructions |
+| `AssetLedger-source/` | Source code; build steps are in its [`README.md`](AssetLedger-source/README.md) (in Chinese) |
 
 ## Desktop Version
 
-1. Copy `AssetLedger-PC/` to your computer or a USB drive. No installation is needed.
-2. Open the program for your system:
-
-| System | Program |
-|---|---|
-| Windows | `AssetLedger.exe` |
-| macOS | `AssetLedger.app` |
-| Linux | `AssetLedger-linux` |
+Copy `AssetLedger-PC/` to your computer or a USB drive. No installation is needed: just open `AssetLedger.exe` (Windows), `AssetLedger.app` (macOS), or `AssetLedger-linux` (Linux).
 
 Data is stored in the `data/` folder next to the program, so copying that folder is all you need to do for a backup. For browser selection and how to open the app for the first time on macOS and Windows, see [`AssetLedger-PC/README.txt`](AssetLedger-PC/README.txt) (in Chinese).
 
@@ -50,7 +29,7 @@ Users sign in with a Google account, and each person's data is stored separately
 1. Get a domain, for example a subdomain from [DuckDNS](https://www.duckdns.org), and point it to the VM's public IP.
 2. Open TCP ports 80 and 443 (on Oracle Cloud, add ingress rules to the security list).
 3. Create a project in the [Google Cloud Console](https://console.cloud.google.com) and set up Google Auth Platform. Choose "External" as the user type and publish the app. You do not need to upload a logo.
-4. Create a "Web application" client and set the redirect URI to `https://my-ledger.example.com/auth/callback` (replace with your domain).
+4. Create a "Web application" client and fill in the fields as follows.
 
 | Google field | Value |
 |---|---|
@@ -60,17 +39,15 @@ Users sign in with a Google account, and each person's data is stored separately
 | Authorized domain | `my-ledger.example.com` |
 | Redirect URI | `https://my-ledger.example.com/auth/callback` |
 
-### Installation: With the Oracle VM Management Tool
+### Installation
 
-If you use [oracle-vm](https://github.com/AndyHuang0212/oracle-vm):
+With the [oracle-vm](https://github.com/AndyHuang0212/oracle-vm) management tool:
 
 1. Place the `web/assetledger` folder at `web/assetledger` next to `vm.bat`.
 2. Run `vm.bat` and choose `4` to upload.
-3. In `vm`, press `w` → assetledger, then enter the domain, client ID, client secret, and the Gmail addresses allowed to sign in.
+3. In `vm`, press `w` → assetledger, then enter the domain, client ID, client secret, and the Gmail addresses allowed to sign in (`*` opens the site to all Google accounts, so use it only if you really need to).
 
-### Installation: Standalone
-
-Upload the entire `web/assetledger` folder to the VM, then run this inside the folder:
+Standalone: upload the entire `web/assetledger` folder to the VM, then run this inside the folder:
 
 ```bash
 sudo bash install.sh
@@ -79,8 +56,6 @@ sudo bash install.sh
 The script installs Caddy, obtains an HTTPS certificate, and sets up the service and daily backups.
 
 ### Management and Updates
-
-Entering `*` for the allowed Gmail addresses opens the site to all Google accounts. Make sure you really need this before using it.
 
 | Item | Description |
 |---|---|
@@ -93,10 +68,6 @@ Entering `*` for the allowed Gmail addresses opens the site to all Google accoun
 ## Moving Your Data
 
 On one side, use Settings → Export JSON (設定 → 匯出 JSON). On the other, use Settings → Import JSON (設定 → 匯入 JSON). Importing replaces the data currently stored there.
-
-## Building from Source
-
-Requires Go 1.24.7 or later. For the steps, see [`AssetLedger-source/README.md`](AssetLedger-source/README.md) (in Chinese).
 
 ## Troubleshooting
 
@@ -114,9 +85,7 @@ Requires Go 1.24.7 or later. For the steps, see [`AssetLedger-source/README.md`]
 
 ## License
 
-The code in this project is licensed under the [MIT License](LICENSE). The third-party software listed below is subject to its own license terms.
-
-## Third-Party Software
+The code in this project is licensed under the [MIT License](LICENSE). Third-party software is subject to its own terms:
 
 - [Chart.js](https://www.chartjs.org): MIT License.
 - [JetBrains Mono](https://www.jetbrains.com/lp/mono/): SIL Open Font License 1.1.
