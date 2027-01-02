@@ -15,7 +15,7 @@ Bookkeeping and investments are two separate sections, each with its own total a
 | Bookkeeping (記帳) | Income, expenses, transfers (with optional fees), custom categories; weekly / monthly / yearly analysis: income and expense trend, category breakdown, comparison with the previous period, net worth trend |
 | Investments (投資) | Portfolios, trades, dividends, splits, currency exchange, profit and loss, charts |
 
-- Account types include cash, bank, credit card, e-wallet, money owed to you, and money you owe. You can pick an icon for each account, and balances can be negative.
+- Account types include cash, bank, credit card, e-wallet, money owed to you, and money you owe, plus brokerage and exchange accounts under Investments. Money lent or owed can be recorded in either section. You can pick an icon for each account, and balances can be negative.
 - Accounts marked "Exclude from total assets" (不計入總資產) are still recorded but are left out of totals and trends.
 - Transfers do not count as income or expenses. Record card purchases as expenses and card payments as transfers, so nothing is counted twice. For other cases, see Settings → 記帳怎麼記.
 - Updating from v1.0: existing accounts stay under Investments. To move an everyday account, edit it (編輯) and change its section to 生活記帳.
