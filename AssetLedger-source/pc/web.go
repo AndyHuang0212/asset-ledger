@@ -70,7 +70,7 @@ const (
 	sessionCookie = "al_session"
 	oauthCookie   = "al_oauth"
 	sessionTTL    = 30 * 24 * time.Hour
-	maxBody       = 4 << 20 // 約可存上萬筆交易；開放所有人登入時，避免少數帳號塞滿 VM 硬碟（每人另有十多份備份）
+	maxBody       = 8 << 20 // 約可存四萬筆紀錄（每天記帳也夠用十年以上）；開放所有人登入時，避免少數帳號塞滿 VM 硬碟（每人另有十多份備份）
 )
 
 var (
@@ -645,7 +645,7 @@ small{display:block;margin-top:16px;color:var(--muted);font-size:12.5px}
 nav{display:flex;gap:16px;margin-top:14px;font-size:12.5px}nav a{color:var(--muted)}
 </style></head><body><main class="card">
 <div class="brand"><b>資產總帳</b><span>LEDGER</span></div>
-<p>登入後只會看到自己的投資組合與錢包。</p>
+<p>記帳與投資放在一起管理，登入後只會看到自己的資料。</p>
 {{MSG}}
 <a class="g" href="/auth/google"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.3 0-9.7-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg>使用 Google 帳號登入</a>
 <small>{{WHO}}</small>
@@ -666,7 +666,7 @@ func docPage(title, body string) http.HandlerFunc {
 	page := `<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>` + title + ` · Asset Ledger</title><link rel="icon" type="image/png" sizes="48x48" href="/icons/icon-48.png"><style>` + docCSS + `</style></head><body><main>
-<h1>` + title + `</h1><p class="sub">Asset Ledger（資產總帳）· 最後更新 2026-11-08</p>` + body + `
+<h1>` + title + `</h1><p class="sub">Asset Ledger（資產總帳）· 最後更新 2027-01-02</p>` + body + `
 <p class="sub" style="margin-top:28px"><a href="/login">回到登入頁</a> · <a href="/privacy">隱私權政策</a> · <a href="/terms">服務條款</a></p>
 </main></body></html>`
 	return func(w http.ResponseWriter, r *http.Request) {
@@ -677,11 +677,11 @@ func docPage(title, body string) http.HandlerFunc {
 }
 
 const privacyBody = `
-<p>Asset Ledger 是由個人架設、免費提供的投資記帳網站，不是商業服務。本政策說明網站會處理哪些資料。</p>
+<p>Asset Ledger 是由個人架設、免費提供的生活記帳與投資記錄網站，不是商業服務。本政策說明網站會處理哪些資料。</p>
 <h2>使用 Google 登入時取得的資料</h2>
 <p>網站只向 Google 要求基本登入資訊（openid、電子郵件、基本個人資料），實際使用的是你的<b>電子郵件地址</b>（確認可否登入、分開每位使用者的資料）與 Google 帳號的顯示名稱；伺服器另外記錄你最後一次登入的時間，方便管理員管理帳號。網站不會取得你的密碼，也不會讀取 Gmail、雲端硬碟或其他 Google 服務的內容。</p>
 <h2>你輸入的資料</h2>
-<p>你建立的投資組合、交易紀錄、錢包金額與備註會存放在這台伺服器上，只有你登入後看得到。伺服器每天自動備份，備份只有管理員能存取，保留 14 天。</p>
+<p>你建立的帳戶、收支紀錄、借還款紀錄、投資組合、交易紀錄與備註會存放在這台伺服器上，只有你登入後看得到。伺服器每天自動備份，備份只有管理員能存取，保留 14 天。</p>
 <h2>報價查詢</h2>
 <p>為了顯示價格與走勢，伺服器會用你持有的資產代號（例如 AAPL、2330.TW）向 Yahoo Finance 查詢報價。查詢內容只有代號，不包含你的身分、持股數量或金額。</p>
 <h2>Cookie</h2>
@@ -775,6 +775,10 @@ func webHandler() http.Handler {
 			}
 			userMu.Lock()
 			defer userMu.Unlock()
+			if cur, _ := os.ReadFile(path); dataVersion(cur) > dataVersion(body) {
+				sendJSON(w, map[string]any{"error": outdatedMsg}, http.StatusUpgradeRequired)
+				return
+			}
 			if want := r.Header.Get("X-Rev"); want != "" && want != fileRev(path) {
 				sendJSON(w, map[string]any{"error": "conflict", "rev": fileRev(path)}, http.StatusConflict)
 				return

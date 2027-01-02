@@ -134,6 +134,18 @@ func revOf(b []byte) string {
 	return contentRev(b)
 }
 
+// 資料格式版本。舊版介面（例如更新前就開著的分頁）不認得新版的紀錄，
+// 讓它存檔會把那些紀錄刪掉，所以版本比現有資料舊的一律拒絕。
+func dataVersion(b []byte) float64 {
+	var v struct {
+		Version float64 `json:"version"`
+	}
+	_ = json.Unmarshal(b, &v)
+	return v.Version
+}
+
+const outdatedMsg = "這個畫面是舊版，請重新整理頁面或更新程式後再試"
+
 func cached(key string, ttl time.Duration, fn func() (any, error)) (any, error) {
 	cacheMu.Lock()
 	if c, ok := cache[key]; ok && time.Since(c.at) < ttl {
@@ -683,8 +695,12 @@ func handler() http.Handler {
 			}
 			dataMu.Lock()
 			defer dataMu.Unlock()
+			cur, _ := os.ReadFile(dataFile)
+			if dataVersion(cur) > dataVersion(body) {
+				sendJSON(w, map[string]any{"error": outdatedMsg}, http.StatusUpgradeRequired)
+				return
+			}
 			if want := r.Header.Get("X-Rev"); want != "" {
-				cur, _ := os.ReadFile(dataFile)
 				if have := revOf(cur); want != have {
 					sendJSON(w, map[string]any{"error": "conflict", "rev": have}, http.StatusConflict)
 					return

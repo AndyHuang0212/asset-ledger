@@ -214,6 +214,60 @@ tr.detail td{background:var(--bg);white-space:normal;padding:10px 12px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
 .filters .sel,.filters .inp{width:auto}
 
+/* 記帳：收入固定綠色、支出固定紅色，不跟著「漲跌顏色」設定變 */
+.exp{color:var(--red)} .inc{color:var(--green)}
+.board{display:flex;gap:2px;background:var(--surface-2);border-radius:9px;padding:3px;flex:none}
+.board button{flex:1;border:0;background:none;padding:6px 14px;border-radius:7px;cursor:pointer;font-weight:600;color:var(--muted);white-space:nowrap}
+.board button.on{background:var(--accent);color:var(--accent-fg)}
+.nav .ni{font-size:16px;line-height:1}
+.ic{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--surface-2);font-size:19px;line-height:1;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid var(--line);background:none;border-radius:var(--r);padding:10px 4px;cursor:pointer;font-size:13px;min-width:0}
+.tile span:last-child{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile:hover{border-color:var(--muted)}
+.tile.on{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.tile.on .ic{background:none}
+.tiles.small{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px}
+.tiles.small .tile{padding:6px 2px;font-size:12.5px;gap:2px}
+.tiles.small .ic{width:30px;height:30px}
+.icongrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:4px;max-height:140px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:6px}
+.icongrid button{border:1px solid transparent;background:none;border-radius:8px;height:38px;font-size:20px;line-height:1;cursor:pointer}
+.icongrid button:hover{background:var(--surface-2)}
+.icongrid button.on{border-color:var(--accent);background:var(--accent-soft)}
+.recday{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);padding:12px 0 5px;border-bottom:1px solid var(--line)}
+.recday:first-child{padding-top:0}
+.rec{display:flex;align-items:center;gap:12px;width:100%;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 0;text-align:left;cursor:pointer}
+.rec:last-child{border-bottom:0}
+.rec:hover{background:color-mix(in srgb,var(--surface-2) 45%,transparent)}
+.rec.static{cursor:default}
+.rec .t,.ah .t{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.35}
+.rec .t b,.rec .t small,.ah .t b,.ah .t small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rec .t small,.ah .t small{color:var(--muted);font-size:12px;font-weight:400}
+.rec .num{white-space:nowrap;text-align:right;font-weight:500}
+.rec .amt{display:flex;flex-direction:column;align-items:flex-end}
+.rk{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ah{display:flex;align-items:center;gap:10px}
+.ghead{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin:18px 0 8px}
+.card-h+.ghead{margin-top:0}
+.pernav{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:14px}
+.perlab{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.recfilters{margin-bottom:12px}
+.recsum{display:flex;flex-wrap:wrap;gap:4px 16px;background:var(--bg);border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.alloc.top{align-items:start}
+.ranks{min-width:0;width:100%}
+.grid2.wideleft{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
+.startacts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.seg.wide{display:flex;margin-bottom:14px}
+.seg.wide button{flex:1;padding:8px 10px;font-size:14px}
+input.inp.bigamt{font-size:24px;font-weight:600;padding:8px 12px}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check.full{grid-column:1/-1}
+.check input{margin-top:4px;flex:none}
+.check b{display:block;font-weight:600}
+.check small{color:var(--muted);font-size:12px}
+.tile:focus-visible,.rec:focus-visible,.icongrid button:focus-visible,.board button:focus-visible,.fab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fab{display:none}
+
 @media (max-width: 620px){
   .htable thead{display:none}
   .htable tbody{display:block}
@@ -249,7 +303,7 @@ tr.detail td{background:var(--bg);white-space:normal;padding:10px 12px}
 @media (min-width: 1500px){ .kpis{grid-template-columns:repeat(4,minmax(0,1fr))} }
 @media (max-width: 1000px){
   .hero{grid-template-columns:1fr}
-  .grid2,.grid2.even{grid-template-columns:1fr}
+  .grid2,.grid2.even,.grid2.wideleft{grid-template-columns:1fr}
 }
 @media (max-width: 820px){
   select.sel,input.inp,textarea.inp{font-size:16px}
@@ -267,6 +321,24 @@ tr.detail td{background:var(--bg);white-space:normal;padding:10px 12px}
   .alloc{grid-template-columns:1fr;justify-items:center}
   .alloc .legend{width:100%}
   .chartbox{height:220px}
+  .side{flex-wrap:wrap}
+  .board{margin-left:auto}
+  .side .nav{width:100%;overflow-x:auto}
+  .nav .ni{display:none}
+  .pernav{justify-content:center}
+  .recfilters .sel,.recfilters .inp{flex:1 1 40%}
+  /* 記帳板塊在手機上改成底部分頁列，加上固定的「記一筆」按鈕 */
+  .life .side .nav{position:fixed;left:0;right:0;bottom:0;z-index:25;width:auto;gap:0;background:var(--surface);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px))}
+  .life .nav button{flex:1;justify-content:center;padding:4px 2px;font-size:12px}
+  .life .nav .nm{flex-direction:column;gap:2px}
+  .life .nav .ni{display:block;font-size:19px}
+  .life .main{padding-bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+  .life .fab{display:grid;place-items:center;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(72px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border:0;border-radius:50%;background:var(--accent);color:var(--accent-fg);font-size:28px;line-height:1;cursor:pointer;z-index:24;box-shadow:0 6px 18px rgb(0 0 0 / .25)}
+  .life #newRecBtn{display:none}
+  .life .toasts{bottom:calc(140px + env(safe-area-inset-bottom,0px))}
+  .modal .formacts .btn{min-height:42px}
+  #rf .formacts{position:sticky;bottom:-20px;margin-top:0;padding:10px 0 20px;background:var(--surface);z-index:1}
+  .kpis.kc3 .kpi:last-child{grid-column:1/-1}
 }
 </style>
 </head>
@@ -275,6 +347,7 @@ tr.detail td{background:var(--bg);white-space:normal;padding:10px 12px}
   <aside class="side" id="side"></aside>
   <main class="main" id="main"></main>
 </div>
+<button class="fab" type="button" data-act="newRec" aria-label="記一筆">＋</button>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 
 <script>
@@ -284,7 +357,7 @@ const CURRENCIES=['TWD','USD','JPY','EUR','CNY','HKD','GBP','KRW','SGD','AUD','C
 const TYPE_LABEL={EQUITY:'股票',ETF:'ETF',CRYPTOCURRENCY:'加密貨幣',FUTURE:'期貨/商品',INDEX:'指數',CURRENCY:'外匯',MUTUALFUND:'基金',BOND:'債券',METAL:'貴金屬',COMMODITY:'商品',CASHLIKE:'定存/類現金',REALESTATE:'不動產',OTHER:'其他',MANUAL:'手動'};
 const MANUAL_TYPES=['BOND','METAL','COMMODITY','EQUITY','CASHLIKE','REALESTATE','OTHER'];
 const RANGES={'1D':{span:86400,iv:'15m',step:900},'7D':{span:7*86400,iv:'60m',step:3600},'1M':{span:30*86400,iv:'60m',step:3600},'3M':{span:91*86400,iv:'1d',step:86400},'1Y':{span:365*86400,iv:'1d',step:86400},'ALL':null};
-const TX_LABEL={buy:'買入',sell:'賣出',transfer:'轉移',dividend:'配息',split:'分割',deposit:'存入',withdraw:'提領',exchange:'換匯'};
+const TX_LABEL={buy:'買入',sell:'賣出',transfer:'轉移',dividend:'配息',split:'分割',deposit:'存入',withdraw:'提領',exchange:'換匯',expense:'支出',income:'收入'};
 const ALIAS=[['黃金 金價 gold','GC=F','黃金期貨（每盎司）'],['黃金 gold etf','GLD','SPDR 黃金 ETF'],['白銀 銀 silver','SI=F','白銀期貨（每盎司）'],['鉑金 白金 platinum','PL=F','鉑金期貨'],['銅 copper','HG=F','銅期貨'],
  ['原油 石油 wti oil','CL=F','WTI 原油期貨'],['布蘭特 原油 石油 brent','BZ=F','布蘭特原油期貨'],['天然氣 natural gas','NG=F','天然氣期貨'],
  ['比特幣 btc','BTC-USD','Bitcoin'],['以太幣 以太坊 eth','ETH-USD','Ethereum'],['索拉納 sol','SOL-USD','Solana'],['泰達幣 usdt','USDT-USD','Tether'],
@@ -293,6 +366,30 @@ const ALIAS=[['黃金 金價 gold','GC=F','黃金期貨（每盎司）'],['黃�
  ['加權指數 台股','^TWII','台灣加權指數'],['標普 s&p','^GSPC','S&P 500 指數'],['蘋果','AAPL','Apple'],['輝達 nvidia','NVDA','NVIDIA'],['特斯拉','TSLA','Tesla'],['微軟','MSFT','Microsoft']];
 const DEC0=new Set(['TWD','JPY','KRW','VND','IDR','HUF','CLP']);
 const PCOLORS=['--c1','--c2','--c3','--c4','--c5','--c6','--c7','--c8'];
+
+/* ---------- 生活記帳：圖示、帳戶種類、預設類別 ---------- */
+// 資料裡只存圖示的代號；要換圖案改這裡就好，代號不要改
+const ICONS={card:'💳',moneybag:'💰',purse:'👛',cash:'💵',bank:'🏦',handbag:'👜',briefcase:'💼',phone:'📱',piggy:'🐷',atm:'🏧',ticket:'🎫',safe:'🔒',yen:'💴',euro:'💶',pound:'💷',gem:'💎',chart:'📈',bitcoin:'🔶',handshake:'🤝',person:'👤',family:'👪',note:'📝',receipt:'🧾',calendar:'📅',
+  food:'🍜',rice:'🍱',drink:'🥤',coffee:'☕',snack:'🍰',beer:'🍺',cart:'🛒',shopping:'🛍️',clothes:'👕',beauty:'💄',bus:'🚌',train:'🚇',car:'🚗',scooter:'🛵',fuel:'⛽',plane:'✈️',hotel:'🏨',house:'🏠',bulb:'💡',water:'💧',net:'🌐',tool:'🔧',game:'🎮',movie:'🎬',music:'🎵',sport:'🏀',book:'📚',school:'🎓',medical:'🏥',pill:'💊',baby:'🍼',pet:'🐾',gift:'🎁',red:'🧧',heart:'❤️',shield:'🛡️',tax:'🏛️',income:'💹',trophy:'🏆',star:'⭐',refund:'↩️',box:'📦',swap:'🔁',adjust:'⚖️'};
+const HIDDEN_ICONS=new Set(['swap','adjust']);
+const KINDS={
+  cash:{n:'現金',icon:'cash',ex:'錢包、零用金',hint:'身上或家裡的現金。'},
+  bank:{n:'銀行存款',icon:'bank',ex:'台幣活存',hint:'活存、定存或外幣存款。'},
+  credit:{n:'信用卡',icon:'card',ex:'某某銀行信用卡',hint:'刷卡記支出，餘額會是負數，代表還沒繳的金額。',init:'目前未繳金額'},
+  epay:{n:'電子支付',icon:'phone',ex:'悠遊卡、行動支付',hint:'儲值卡或有餘額的行動支付。'},
+  lent:{n:'別人欠我',icon:'handshake',ex:'小明',hint:'借給別人、還沒收回的錢。建議一個人建立一個帳戶。',init:'對方欠你多少'},
+  debt:{n:'我欠別人',icon:'note',ex:'房貸、跟家人借的錢',hint:'向別人借的錢或貸款，餘額會是負數。',init:'你欠多少'},
+  broker:{n:'證券交割',icon:'chart',ex:'複委託美元',hint:'買賣股票、ETF 時扣款與入帳的帳戶。'},
+  crypto:{n:'交易所',icon:'bitcoin',ex:'交易所美元',hint:'加密貨幣交易所裡的現金。'},
+  other:{n:'其他',icon:'moneybag',ex:'其他帳戶',hint:'其他放錢的地方。'}};
+const KIND_BY={life:['cash','bank','credit','epay','lent','debt','other'],invest:['broker','bank','crypto','cash','debt','other']};
+const owes=k=>k==='credit'||k==='debt';
+const FEE_CAT='x-fee';
+// 預設類別的 id 固定，不同裝置第一次使用時才不會產生重複的類別
+const DEFAULT_CATS=[...[['food','餐飲','food'],['drink','飲料點心','drink'],['bus','交通','bus'],['daily','日用品','cart'],['shop','購物','shopping'],['home','居住','house'],['util','水電瓦斯','bulb'],['net','電話網路','net'],['fun','娛樂','game'],['med','醫療','medical'],['edu','學習','book'],['wear','服飾美容','clothes'],['gift','人情禮金','gift'],['trip','旅遊','plane'],['ins','保險','shield'],['tax','稅金','tax']].map(([i,name,icon])=>({id:'e-'+i,type:'expense',name,icon})),
+  {id:FEE_CAT,type:'expense',name:'手續費',icon:'bank'},{id:'e-other',type:'expense',name:'其他支出',icon:'box'},
+  ...[['salary','薪水','moneybag'],['bonus','獎金','trophy'],['side','兼職','briefcase'],['interest','利息','piggy'],['gift','紅包禮金','red'],['refund','退款','refund'],['other','其他收入','star']].map(([i,name,icon])=>({id:'i-'+i,type:'income',name,icon}))];
+const VIEW_BOARD={home:'life',records:'life',stats:'life',accounts:'life',cats:'life',overview:'invest',portfolio:'invest',wallet:'invest',txns:'invest'};
 
 /* ====================== 執行環境 ====================== */
 // 電腦版：由同資料夾的程式提供 /api/*，資料寫在程式旁的 data 資料夾
@@ -304,8 +401,9 @@ let Q={};              // 即時報價
 let FX={USD:1};        // 每 1 USD 可換多少該幣
 let online=true, busy=false, lastRefresh=null;
 let view={name:'overview',id:null};
-let ui={range:'1M',cash:{'ch-all':{on:true,accts:null}},showClosed:false,allocBy:'asset',open:null,txFilter:{type:'',pid:'',q:''},walletAcct:''};
-// 走勢圖「含現金」與選的錢包記在這個瀏覽器裡，重新開啟後沿用；每個組合各自一份（key 為 p:組合id）
+let ui={range:'1M',cash:{'ch-all':{on:true,accts:null}},showClosed:false,allocBy:'asset',open:null,txFilter:{type:'',pid:'',q:''},walletAcct:'',
+  board:'invest',per:{unit:'month',at:null},recAll:false,recFilter:{type:'',cat:'',acct:'',q:''},recLimit:100,statKind:'expense',showSettled:false};
+// 走勢圖「含現金」與選的帳戶記在這個瀏覽器裡，重新開啟後沿用；每個組合各自一份（key 為 p:組合id）
 try{const c=JSON.parse(localStorage.getItem('ledger-ui-cash')||'null');
   if(c&&typeof c==='object')for(const k of Object.keys(c))if((k==='ch-all'||k.startsWith('p:'))&&c[k]&&typeof c[k].on==='boolean')ui.cash[k]={on:c[k].on,accts:Array.isArray(c[k].accts)?c[k].accts.filter(x=>typeof x==='string'):null};}catch{}
 function saveCashUi(){if(typeof D!=='undefined'&&D&&Array.isArray(D.portfolios))for(const k of Object.keys(ui.cash))if(k.startsWith('p:')&&!D.portfolios.some(p=>'p:'+p.id===k))delete ui.cash[k];
@@ -315,7 +413,9 @@ let DV=0;              // 資料版本：交易或帳戶有變動就加一，用
 let loadError='';      // 讀取資料失敗時的訊息；有值時一律不存檔，避免把空資料蓋回去
 let pendingRender=false;
 
-function blank(){return{version:1,seq:1,settings:{base:'TWD',colorMode:'greenUp',autoRefresh:60,fxPnl:false},accounts:[],portfolios:[],assets:{},txns:[],dismissed:[]};}
+// version 2：加入生活記帳。伺服器與程式會拒絕用舊版格式蓋掉新版資料
+const DATA_VERSION=2;
+function blank(){return{version:DATA_VERSION,seq:1,settings:{base:'TWD',colorMode:'greenUp',autoRefresh:60,fxPnl:false},accounts:[],portfolios:[],categories:DEFAULT_CATS.map(c=>({...c})),assets:{},txns:[],dismissed:[]};}
 
 /* ====================== 工具 ====================== */
 const $=(s,r=document)=>r.querySelector(s);
@@ -334,7 +434,7 @@ const NF=new Map();
 function nf(o){const k=JSON.stringify(o);let f=NF.get(k);if(!f){f=new Intl.NumberFormat('en-US',o);NF.set(k,f);}return f;}
 function fmtMoney(v,cur=base(),sign=false){
   if(!ok(v))return'—';
-  const d=DEC0.has(cur)&&Math.abs(v)>=100?0:2;
+  const d=DEC0.has(cur)&&(Math.abs(v)>=100||Number.isInteger(v))?0:2;
   try{return nf({style:'currency',currency:cur,minimumFractionDigits:d,maximumFractionDigits:d,signDisplay:sign?'exceptZero':'auto'}).format(v);}
   catch{return(sign&&v>0?'+':'')+v.toFixed(d)+' '+esc(cur);}
 }
@@ -367,11 +467,40 @@ async function api(path,opts){
   return j;
 }
 
+/* ---------- 帳戶與板塊 ---------- */
+const acct=id=>D.accounts.find(a=>a.id===id);
+const accts=scope=>D.accounts.filter(a=>a.scope===scope);
+const cashAccts=()=>D.accounts.filter(a=>a.scope==='invest'&&!a.exclude);   // 算進投資總資產與走勢的帳戶
+const touches=(t,id)=>t.account===id||t.from===id||t.to===id;
+// 一筆紀錄對各帳戶餘額的影響：餘額、走勢、現金明細都用這一份
+function cashMoves(t){
+  let m=[];
+  switch(t.type){
+    case'deposit':case'income':m=[[t.account,+t.amount||0]];break;
+    case'withdraw':case'expense':m=[[t.account,-(+t.amount||0)]];break;
+    case'exchange':m=[[t.from,-(+t.amountOut||0)-(+t.fee||0)],[t.to,+t.amountIn||0]];break;
+    case'buy':m=[[t.account,-(+t.cashAmount||0)]];break;
+    case'sell':case'dividend':m=[[t.account,+t.cashAmount||0]];break;
+  }
+  return m.filter(x=>x[0]);
+}
+const isLifeTx=t=>!t.symbol&&cashMoves(t).some(([a])=>acct(a)?.scope==='life');
+const isInvestTx=t=>!!t.symbol||(t.type!=='expense'&&t.type!=='income'&&cashMoves(t).some(([a])=>acct(a)?.scope!=='life'));
+const isEmpty=()=>!D.txns.length&&!D.accounts.length&&!D.portfolios.length;
+const homeView=()=>({name:ui.board==='life'?'home':'overview',id:null});
+const txLabel=t=>t.type==='exchange'&&acct(t.from)?.currency===acct(t.to)?.currency?'轉帳':TX_LABEL[t.type];
+
 /* ====================== 資料清理 ====================== */
 // 讀檔與匯入時把資料整理成安全、一致的格式：幣別、ID、類型只允許固定字元，數字一律轉成數字
+// 舊資料的帳戶沒有板塊：全部放在投資，之後可以在編輯帳戶時改
+function acctMeta(a){
+  const scope=a.scope==='life'?'life':'invest';const kind=KIND_BY[scope].includes(a.kind)?a.kind:(a.scope?'other':'bank');
+  return{scope,kind,icon:Object.hasOwn(ICONS,a.icon)?a.icon:KINDS[kind].icon,exclude:a.exclude===true};
+}
 const CUR_RE=/^[A-Z]{3}$/, ID_RE=/^[A-Za-z0-9_-]{1,64}$/, TYPE_RE=/^[A-Z_]{1,24}$/;
 function sanitizeData(d){
   if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('不是資產總帳的資料檔');
+  if(+d.version>DATA_VERSION)throw new Error('這份資料是較新版本的資產總帳建立的，請先更新程式');
   const b=blank();
   const arr=x=>Array.isArray(x)?x:[];
   const num=x=>{const n=+x;return isFinite(n)?n:0;};
@@ -380,7 +509,9 @@ function sanitizeData(d){
   const str=(x,n=200)=>String(x??'').slice(0,n);
   const st=Object.assign(blank().settings,(d.settings&&typeof d.settings==='object')?d.settings:{});
   b.settings={base:cur(st.base),colorMode:st.colorMode==='redUp'?'redUp':'greenUp',autoRefresh:[0,30,60,300,900].includes(+st.autoRefresh)?+st.autoRefresh:60,fxPnl:st.fxPnl===true};
-  b.accounts=arr(d.accounts).filter(a=>a&&id(a.id)).map(a=>({id:a.id,name:str(a.name,60)||'帳戶',currency:cur(a.currency)}));
+  b.accounts=arr(d.accounts).filter(a=>a&&id(a.id)).map(a=>({id:a.id,name:str(a.name,60)||'帳戶',currency:cur(a.currency),...acctMeta(a)}));
+  // 沒有 categories 的是加入記帳功能前的資料：用預設類別
+  if(Array.isArray(d.categories))b.categories=d.categories.filter(c=>c&&id(c.id)).map(c=>({id:c.id,type:c.type==='income'?'income':'expense',name:str(c.name,20)||'類別',icon:Object.hasOwn(ICONS,c.icon)?c.icon:'box'}));
   b.portfolios=arr(d.portfolios).filter(p=>p&&id(p.id)).map(p=>({id:p.id,name:str(p.name,60)||'投資組合'}));
   const assets=(d.assets&&typeof d.assets==='object')?d.assets:{};
   for(const[k,a]of Object.entries(assets)){
@@ -391,7 +522,7 @@ function sanitizeData(d){
     b.assets[k]=x;
   }
   const okDate=x=>!isNaN(new Date(x).getTime());
-  const T=['buy','sell','transfer','dividend','split','deposit','withdraw','exchange'];
+  const T=['buy','sell','transfer','dividend','split','deposit','withdraw','exchange','expense','income'];
   b.txns=arr(d.txns).filter(t=>t&&T.includes(t.type)&&id(t.id)&&okDate(t.date)).map(t=>{
     const o={id:t.id,seq:num(t.seq),type:t.type,date:new Date(t.date).toISOString(),note:str(t.note,300)};
     if(['buy','sell','transfer'].includes(t.type)){o.symbol=str(t.symbol,80);o.qty=num(t.qty);if(t.price!=null)o.price=num(t.price);}
@@ -400,7 +531,8 @@ function sanitizeData(d){
     if(t.type==='dividend'){o.symbol=str(t.symbol,80);o.portfolio=id(t.portfolio);o.amount=Math.max(0,num(t.amount));o.tax=Math.min(o.amount,Math.max(0,num(t.tax)));o.perShare=Math.max(0,num(t.perShare));o.shares=Math.max(0,num(t.shares));o.account=id(t.account);o.cashAmount=Math.max(0,num(t.cashAmount));}
     if(t.type==='split'){o.symbol=str(t.symbol,80);o.num=num(t.num)>0?num(t.num):1;o.den=num(t.den)>0?num(t.den):1;const r=o.num/o.den;if(!(r>=1e-6&&r<=1e6))o.num=o.den=1;}
     if(t.type==='deposit'||t.type==='withdraw'){o.account=id(t.account);o.amount=num(t.amount);}
-    if(t.type==='exchange'){o.from=id(t.from);o.to=id(t.to);o.amountOut=num(t.amountOut);o.amountIn=num(t.amountIn);}
+    if(t.type==='expense'||t.type==='income'){o.account=id(t.account);o.amount=Math.max(0,num(t.amount));o.category=id(t.category);}
+    if(t.type==='exchange'){o.from=id(t.from);o.to=id(t.to);o.amountOut=num(t.amountOut);o.amountIn=num(t.amountIn);o.fee=Math.max(0,num(t.fee));}
     return o;});
   b.dismissed=arr(d.dismissed).filter(x=>typeof x==='string'&&x.length<200).slice(-5000);
   b.seq=Math.max(num(d.seq)||1,...b.txns.map(t=>t.seq+1),1);
@@ -497,7 +629,7 @@ async function remoteSave(final){
 // 這個畫面新增、修改、刪除的項目套用到 R 上，其他沿用 R（別的裝置的變更不會被蓋掉）
 function merge3(B,L,R){
   const J=x=>JSON.stringify(x),out=JSON.parse(J(R));
-  for(const k of['accounts','portfolios','txns']){
+  for(const k of['accounts','portfolios','categories','txns']){
     const bm=new Map(B[k].map(x=>[x.id,x])),lm=new Map(L[k].map(x=>[x.id,x]));
     let res=out[k];
     for(const[id,x]of lm){const b=bm.get(id);if(!b||J(b)!==J(x)){const i=res.findIndex(y=>y.id===id);if(i>=0)res[i]=x;else res.push(x);}}
@@ -649,11 +781,12 @@ function book(){
    扣款或入帳帳戶就是總覽幣別時，直接用實際扣款／入帳金額（最準）。 */
 const fxDaily={};let fxVer=0,fxLoading=false;
 const fxOn=()=>D.settings.fxPnl===true;
+const firstAssetTs=()=>{const t=sortedTxns().find(t=>t.symbol);return t?tsOf(t.date):Math.floor(Date.now()/1000);};
 function fxNeeded(retry){
   const B=base(),s=new Set();for(const t of D.txns)if(t.symbol)s.add(D.assets[t.symbol]?.currency||'USD');
   s.delete(B);if(!s.size)return[];           // 沒有外幣資產：不需要匯率歷史
   s.add(B);s.delete('USD');
-  const first=Math.min(...D.txns.map(t=>tsOf(t.date)));
+  const first=firstAssetTs();
   return[...s].filter(c=>{const h=fxDaily[c];if(!h)return true;
     if(h.fail)return retry&&Date.now()-h.at>10*60e3;
     return first<h.from||(retry&&Date.now()-h.at>12*3600e3);});   // 有更早的交易、或資料超過半天
@@ -662,7 +795,7 @@ async function ensureFxHist(retry){
   if(!fxOn()||!online||fxLoading||!D.txns.length)return;
   const need=fxNeeded(retry);if(!need.length)return;
   fxLoading=true;
-  const p1=Math.min(...D.txns.map(t=>tsOf(t.date)))-7*86400,p2=Math.floor(Date.now()/1000)+60;
+  const p1=firstAssetTs()-7*86400,p2=Math.floor(Date.now()/1000)+60;
   await Promise.all(need.map(c=>getHistory(`USD${c}=X`,p1,p2,'1d')
     .then(h=>{fxDaily[c]=h&&h.t&&h.t.length?{t:h.t,c:h.c,from:p1+7*86400,at:Date.now()}:{t:[],c:[],fail:true,at:Date.now()};})
     .catch(()=>{fxDaily[c]={t:[],c:[],fail:true,at:Date.now()};})));
@@ -704,27 +837,24 @@ function bookFx(B){
   }
   _fxBook={H,approx};_fxKey=key;return _fxBook;
 }
-// 依時間順序重算每個組合、每個資產的數量與平均成本，以及每個錢包帳戶的餘額
+// 依時間順序重算每個組合、每個資產的數量與平均成本，以及每個帳戶的餘額
 function bookOf(txs,trace){
   const H={},cash={};D.accounts.forEach(a=>cash[a.id]=0);
   const P=(p,s)=>{H[p]??={};return H[p][s]??={qty:0,cost:0,realized:0,soldCost:0,fees:0,div:0};};
   const fix=h=>{if(Math.abs(h.qty)<1e-10){h.qty=0;h.cost=0;}};
-  const addC=(a,v)=>{if(a)cash[a]=(cash[a]||0)+v;};
   for(const t of txs){
     const q=+t.qty||0,pr=+t.price||0,fee=+t.fee||0;
+    for(const[a,v]of cashMoves(t))cash[a]=(cash[a]||0)+v;
     switch(t.type){
-      case'deposit':addC(t.account,+t.amount);break;
-      case'withdraw':addC(t.account,-t.amount);break;
-      case'exchange':addC(t.from,-t.amountOut);addC(t.to,+t.amountIn);break;
       case'buy':{const h=P(t.portfolio,t.symbol);const cov=Math.min(q,Math.max(-h.qty,0));const fr=q>0?(q-cov)/q:0; // 先抵銷之前超賣的部分
-        h.qty+=q;h.cost+=(q*pr+fee)*fr;h.fees+=fee;fix(h);addC(t.account,-(+t.cashAmount||0));break;}
+        h.qty+=q;h.cost+=(q*pr+fee)*fr;h.fees+=fee;fix(h);break;}
       case'sell':{const h=P(t.portfolio,t.symbol);const held=Math.max(h.qty,0);const sq=Math.min(q,held);
         const avg=held>1e-12?h.cost/held:0;const c=avg*sq;
         // 只有實際持有的部分算進已實現損益；超賣的部分（資料有誤時）不會憑空變成獲利
         const net=q>0?(q*pr-fee)*(sq/q):0;
-        h.qty-=q;h.cost-=c;h.realized+=net-c;h.soldCost+=c;h.fees+=fee;fix(h);addC(t.account,+t.cashAmount||0);break;}
+        h.qty-=q;h.cost-=c;h.realized+=net-c;h.soldCost+=c;h.fees+=fee;fix(h);break;}
       case'split':{const r=(+t.num||1)/(+t.den||1);for(const p in H){const h=H[p][t.symbol];if(h){h.qty*=r;fix(h);}}break;} // 成本不變，股數乘上比例
-      case'dividend':{const h=P(t.portfolio,t.symbol);h.div+=(+t.amount||0)-(+t.tax||0);addC(t.account,+t.cashAmount||0);break;}
+      case'dividend':{const h=P(t.portfolio,t.symbol);h.div+=(+t.amount||0)-(+t.tax||0);break;}
       case'transfer':{let moved=0;
         if(t.from!=='ext'){const h=P(t.from,t.symbol);const avg=h.qty>1e-12?h.cost/h.qty:0;moved=avg*Math.min(q,Math.max(h.qty,0));h.qty-=q;h.cost-=moved;fix(h);if(trace)trace[t.id]=avg;}
         if(t.to!=='ext'){const h=P(t.to,t.symbol);h.qty+=q;h.cost+=t.from==='ext'?q*pr:moved;fix(h);}
@@ -803,9 +933,9 @@ function positionsCalc(pid,B){
   rows.sort((a,b)=>(b.open-a.open)||((ok(b.valueB)?b.valueB:0)-(ok(a.valueB)?a.valueB:0)));
   return{rows,S};
 }
-function cashRows(B){return D.accounts.map(a=>({acct:a,bal:B.cash[a.id]||0,balB:conv(B.cash[a.id]||0,a.currency)}));}
+function cashRows(B,scope='invest'){return accts(scope).map(a=>({acct:a,bal:B.cash[a.id]||0,balB:conv(B.cash[a.id]||0,a.currency)}));}
 function overview(){
-  const B=book();const P=positions(null,B);const C=cashRows(B);
+  const B=book();const P=positions(null,B);const C=cashRows(B).filter(c=>!c.acct.exclude);
   const cashB=sum(C,'balB');
   const missing=[...P.S.missing,...C.filter(c=>Math.abs(c.bal)>1e-9&&!ok(c.balB)).map(c=>c.acct.name+'（'+c.acct.currency+' 匯率）')];
   return{B,P,C,cashB,total:P.S.value+cashB,missing};
@@ -813,11 +943,11 @@ function overview(){
 
 /* ---------- 走勢線計算 ---------- */
 async function computeSeries(pid,range,cashIds){
-  const cashOn=!!cashIds&&cashIds.length>0;   // cashIds：要加進走勢的錢包 id；沒有就不含現金
+  const cashOn=!!cashIds&&cashIds.length>0;   // cashIds：要加進走勢的帳戶 id；沒有就不含現金
   const key=`${pid||'all'}|${range}|${cashOn?cashIds.slice().sort().join(','):'-'}|${base()}`;
   const c=seriesCache[key];if(c&&Date.now()-c.at<60e3)return c.v;
   const now=Math.floor(Date.now()/1000);
-  const txs=sortedTxns();
+  const txs=sortedTxns().filter(isInvestTx);
   if(!txs.length)return null;
   let p1,iv,step;
   if(range==='ALL'){
@@ -831,14 +961,13 @@ async function computeSeries(pid,range,cashIds){
   const qEv={},cEv={};const add=(m,k,t,d)=>{(m[k]??=[]).push([t,d]);};
   for(const t of txs){
     const ts=tsOf(t.date),q=(+t.qty||0)*(t.symbol?futureFactor(t.symbol,t.date):1);
-    if(t.type==='dividend'){if(cashOn&&t.account)add(cEv,t.account,ts,+t.cashAmount||0);}
-    else if(t.type==='buy'){if(inScope(t.portfolio))add(qEv,t.symbol,ts,q);if(cashOn&&t.account)add(cEv,t.account,ts,-(+t.cashAmount||0));}
-    else if(t.type==='sell'){if(inScope(t.portfolio))add(qEv,t.symbol,ts,-q);if(cashOn&&t.account)add(cEv,t.account,ts,+t.cashAmount||0);}
+    if(t.type==='buy'){if(inScope(t.portfolio))add(qEv,t.symbol,ts,q);}
+    else if(t.type==='sell'){if(inScope(t.portfolio))add(qEv,t.symbol,ts,-q);}
     else if(t.type==='transfer'){if(inScope(t.from))add(qEv,t.symbol,ts,-q);if(inScope(t.to))add(qEv,t.symbol,ts,q);}
-    else if(cashOn&&t.type==='deposit')add(cEv,t.account,ts,+t.amount);
-    else if(cashOn&&t.type==='withdraw')add(cEv,t.account,ts,-t.amount);
-    else if(cashOn&&t.type==='exchange'){add(cEv,t.from,ts,-t.amountOut);add(cEv,t.to,ts,+t.amountIn);}
+    if(cashOn)for(const[a,v]of cashMoves(t))add(cEv,a,ts,v);
   }
+  // 期間內從外面存入或轉出的現金：不是賺賠，漲跌要扣掉（選取的帳戶之間互轉會互相抵銷）
+  let flow=0;if(cashOn)for(const t of txs)if(['deposit','withdraw','exchange'].includes(t.type)&&tsOf(t.date)>p1)for(const[a,v]of cashMoves(t))if(cashIds.includes(a)){const x=conv(v,acct(a)?.currency);if(ok(x))flow+=x;}
   const syms=Object.keys(qEv).filter(s=>{const ev=qEv[s];const before=ev.filter(e=>e[0]<=p1).reduce((a,e)=>a+e[1],0);return Math.abs(before)>1e-12||ev.some(e=>e[0]>p1);});
   const accts=cashOn?Object.keys(cEv).filter(a=>cashIds.includes(a)&&D.accounts.some(x=>x.id===a)):[];
   const curs=new Set([base()]);syms.forEach(s=>curs.add(D.assets[s]?.currency||'USD'));accts.forEach(a=>curs.add(D.accounts.find(x=>x.id===a).currency));
@@ -877,7 +1006,7 @@ async function computeSeries(pid,range,cashIds){
   if(ok(live)&&!O.missing.length)vals[vals.length-1]=live;   // 缺價格或匯率時即時總額偏低，改用上面算出的值
   const intraday=step<86400;
   const labels=grid.map(t=>{const d=new Date(t*1000);return intraday?`${pad(d.getMonth()+1)}/${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`:`${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())}`;});
-  const v={labels,values:vals,missing:syms.filter(s=>!D.assets[s]?.manual&&!hp[s])};
+  const v={labels,values:vals,flow,missing:syms.filter(s=>!D.assets[s]?.manual&&!hp[s])};
   seriesCache[key]={at:Date.now(),v};return v;
 }
 
@@ -885,12 +1014,12 @@ async function computeSeries(pid,range,cashIds){
 function destroyChart(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
 const drawTok={};
 function cashSt(id){const k=id==='ch-p'?'p:'+view.id:id;return ui.cash[k]||(ui.cash[k]={on:false,accts:null});}
-function cashIds(id){const c=cashSt(id);if(!c.on)return null;const all=D.accounts.map(a=>a.id);return c.accts?c.accts.filter(x=>all.includes(x)):all;}
-function cashLabel(id){const n=D.accounts.length,s=(cashIds(id)||[]).length;return!cashSt(id).accts||s===n?'全部錢包':`${s}/${n} 個錢包`;}
+function cashIds(id){const c=cashSt(id);if(!c.on)return null;const all=cashAccts().map(a=>a.id);return c.accts?c.accts.filter(x=>all.includes(x)):all;}
+function cashLabel(id){const n=cashAccts().length,s=(cashIds(id)||[]).length;return!cashSt(id).accts||s===n?'全部帳戶':`${s}/${n} 個帳戶`;}
 function cashCtlHTML(id){
   const c=cashSt(id);
   return`<label class="toggle"><input type="checkbox" data-cashtog="${id}" ${c.on?'checked':''}> 含現金</label>`
-    +(c.on&&D.accounts.length>1?`<span class="wpick"><button class="btn sm ghost" type="button" data-wpick="${id}">${cashLabel(id)} ▾</button></span>`:'');
+    +(c.on&&cashAccts().length>1?`<span class="wpick"><button class="btn sm ghost" type="button" data-wpick="${id}">${cashLabel(id)} ▾</button></span>`:'');
 }
 function refreshCashCtl(id){const box=$(`[data-cashctl="${id}"]`);if(box)box.innerHTML=cashCtlHTML(id);}
 function closeWalletPick(){$$('.wpop').forEach(x=>x.remove());}
@@ -899,14 +1028,14 @@ function openWalletPick(id){
   const had=host.querySelector('.wpop');closeWalletPick();if(had)return;   // 再按一次就收起來
   const sel=new Set(cashIds(id));
   const pop=document.createElement('div');pop.className='wpop';pop.dataset.for=id;
-  pop.innerHTML=D.accounts.map(a=>`<label class="wrow"><input type="checkbox" data-wacct="${esc(a.id)}" ${sel.has(a.id)?'checked':''}><span class="nm">${esc(a.name)}</span><small>${esc(a.currency)}</small></label>`).join('')
+  pop.innerHTML=cashAccts().map(a=>`<label class="wrow"><input type="checkbox" data-wacct="${esc(a.id)}" ${sel.has(a.id)?'checked':''}><span class="nm">${esc(a.name)}</span><small>${esc(a.currency)}</small></label>`).join('')
     +`<div class="wact"><button class="btn sm ghost" type="button" data-wset="all">全選</button><button class="btn sm ghost" type="button" data-wset="none">清除</button></div>`
-    +`<div class="whint">錢包餘額包含所有組合的買賣、配息與存提款。</div>`;
+    +`<div class="whint">只列出投資帳戶。餘額包含所有組合的買賣、配息與存提款。</div>`;
   host.appendChild(pop);
   if(pop.getBoundingClientRect().left<8){pop.style.right='auto';pop.style.left='0';}   // 窄螢幕：改成靠左展開，不要超出畫面
 }
 function setCashAccts(id,ids){
-  const n=D.accounts.length;cashSt(id).accts=ids.length===n?null:ids;saveCashUi();
+  const n=cashAccts().length;cashSt(id).accts=ids.length===n?null:ids;saveCashUi();
   const b=$(`[data-cashctl="${id}"] [data-wpick]`);if(b)b.textContent=cashLabel(id)+' ▾';
   drawSeries(id,id==='ch-p'?view.id:null);
 }
@@ -923,8 +1052,8 @@ async function drawSeries(id,pid){
   if(!ser||!ser.values.some(v=>ok(v)&&v!==0)){msg.textContent='這段期間還沒有資產。新增交易後就會出現走勢。';destroyChart(id);if(lab)lab.innerHTML='&nbsp;';return;}
   msg.hidden=true;
   const vs=ser.values;const first=vs.find(v=>ok(v)),last=[...vs].reverse().find(v=>ok(v));
-  const chg=last-first;const pct=first?chg/first:NaN;
-  if(lab)lab.innerHTML=`<span class="${cls(chg)}">${fmtMoney(chg,base(),true)} (${fmtPct(pct)})</span> <span class="muted">${range==='ALL'?'全部期間':range}${ids&&ids.length?' · 含現金':''}</span>`;
+  const flow=Math.abs(ser.flow)>=0.5?ser.flow:0;const chg=last-first-flow;const pct=first?chg/first:NaN;
+  if(lab)lab.innerHTML=`<span class="${cls(chg)}">${fmtMoney(chg,base(),true)} (${fmtPct(pct)})</span> <span class="muted">${range==='ALL'?'全部期間':range}${ids&&ids.length?' · 含現金':''}${flow?` · 已扣除${flow>0?'存入':'提領'} ${fmtMoney(Math.abs(flow))}`:''}</span>`;
   const col=cssv(chg>=0?'--up':'--down');const muted=cssv('--muted'),line=cssv('--line');
   destroyChart(id);
   const ctx=cv.getContext('2d');const g=ctx.createLinearGradient(0,0,0,box.clientHeight);
@@ -949,9 +1078,11 @@ function render(){
   pendingRender=false;ensureFxHist();
   document.documentElement.classList.toggle('redup',D.settings.colorMode==='redUp');
   Object.keys(charts).forEach(destroyChart);
+  if(view.name==='portfolio'&&!D.portfolios.some(p=>p.id===view.id))view={name:'overview'};
+  if(VIEW_BOARD[view.name]&&ui.board!==VIEW_BOARD[view.name]){ui.board=VIEW_BOARD[view.name];try{localStorage.setItem('ledger-board',ui.board);}catch{}}
+  document.documentElement.classList.toggle('life',ui.board==='life');
   renderSide();
   const m=$('#main');
-  if(view.name==='portfolio'&&!D.portfolios.some(p=>p.id===view.id))view={name:'overview'};
   let html=topbarHTML();
   if(loadError)html+=`<div class="banner bad"><b>資料讀取失敗：${esc(loadError)}</b><br>為了避免蓋掉你的資料，這次的變更都不會存檔。${MODE==='web'?'請檢查網路後重新整理頁面。':'請關閉視窗、確認資料檔沒有被其他程式（防毒、雲端同步）鎖住，再重新開啟。'}</div>`;
   else if(!online&&MODE==='pc')html+=`<div class="banner">目前沒有連到資產總帳程式：變更只暫存在這個瀏覽器，不會寫進資料檔，行情也無法更新。請關閉後重新開啟「資產總帳」。</div>`;
@@ -959,6 +1090,11 @@ function render(){
   else if(view.name==='portfolio')html+=portfolioHTML(view.id);
   else if(view.name==='wallet')html+=walletHTML();
   else if(view.name==='txns')html+=txnsHTML();
+  else if(view.name==='home')html+=homeHTML();
+  else if(view.name==='records')html+=recordsHTML();
+  else if(view.name==='stats')html+=statsHTML();
+  else if(view.name==='accounts')html+=accountsHTML();
+  else if(view.name==='cats')html+=catsHTML();
   else if(view.name==='settings')html+=settingsHTML();
   m.innerHTML=html;
   afterRender();
@@ -966,6 +1102,8 @@ function render(){
 function renderTop(){const t=$('#topright');if(t)t.outerHTML=topRightHTML();bindTop();}
 function topRightHTML(){
   const opts=usedCurrencies().map(c=>`<option ${c===base()?'selected':''}>${esc(c)}</option>`).join('');
+  if(ui.board==='life')return`<div class="right" id="topright">${new Set([base(),...accts('life').map(a=>a.currency)]).size>1?`<label class="toggle" title="合計換算幣別">換算 <select class="sel auto" id="baseSel">${opts}</select></label>`:''}
+    <button class="btn primary" id="newRecBtn">＋ 記一筆</button></div>`;
   const lr=lastRefresh?`更新於 ${pad(new Date(lastRefresh).getHours())}:${pad(new Date(lastRefresh).getMinutes())}`:'尚未更新';
   return`<div class="right" id="topright">
     <label class="toggle" title="總覽換算幣別">換算 <select class="sel auto" id="baseSel">${opts}</select></label>
@@ -975,21 +1113,23 @@ function topRightHTML(){
 function topbarHTML(){
   let title='總覽',sub='';
   if(view.name==='portfolio'){const p=D.portfolios.find(p=>p.id===view.id);title=esc(p?.name||'');sub='投資組合';}
-  else if(view.name==='wallet')title='錢包';else if(view.name==='txns')title='交易紀錄';else if(view.name==='settings')title='設定';
+  else title={overview:'投資總覽',wallet:'投資帳戶',txns:'交易紀錄',settings:'設定',home:'記帳總覽',records:'明細',stats:'分析',accounts:'帳戶',cats:'類別管理'}[view.name]||title;
   return`<div class="topbar"><div class="left">${sub?`<span class="label">${sub}</span>`:''}<h1>${title}</h1></div>${topRightHTML()}</div>`;
 }
 function renderSide(){
-  const B=book();
-  const items=D.portfolios.map((p,i)=>{const S=positions(p.id,B).S;return`<button class="${view.name==='portfolio'&&view.id===p.id?'on':''}" data-nav="portfolio" data-id="${p.id}"><span class="nm"><i class="dot" style="background:${pColor(i)}"></i><span>${esc(p.name)}</span></span><small class="${cls(S.pnl)}">${fmtPct(S.pnlPct)}</small></button>`;}).join('');
+  const life=ui.board==='life';const B=book();
+  const nb=(k,i,l)=>`<button class="${view.name===k?'on':''}" data-nav="${k}"><span class="nm"><i class="ni" style="font-style:normal" aria-hidden="true">${i}</i><span>${l}</span></span></button>`;
+  const items=life?'':D.portfolios.map((p,i)=>{const S=positions(p.id,B).S;return`<button class="${view.name==='portfolio'&&view.id===p.id?'on':''}" data-nav="portfolio" data-id="${p.id}"><span class="nm"><i class="dot" style="background:${pColor(i)}"></i><span>${esc(p.name)}</span></span><small class="${cls(S.pnl)}">${fmtPct(S.pnlPct)}</small></button>`;}).join('');
   $('#side').innerHTML=`<div class="brand"><b>資產總帳</b><span>LEDGER</span></div>
-  <nav class="nav">
+  <div class="board"><button class="${life?'on':''}" data-board="life" aria-pressed="${life}">記帳</button><button class="${life?'':'on'}" data-board="invest" aria-pressed="${!life}">投資</button></div>
+  <nav class="nav">${life?nb('home','🏠','總覽')+nb('records','📒','明細')+nb('stats','📊','分析')+nb('accounts','👛','帳戶')+nb('settings','⚙️','設定'):`
     <button class="${view.name==='overview'?'on':''}" data-nav="overview"><span>總覽</span></button>
     <div class="grp">投資組合</div>${items}
     <button data-act="newPortfolio"><span class="muted">＋ 新增投資組合</span></button>
     <div class="grp">帳戶</div>
-    <button class="${view.name==='wallet'?'on':''}" data-nav="wallet"><span>錢包</span></button>
+    <button class="${view.name==='wallet'?'on':''}" data-nav="wallet"><span>投資帳戶</span></button>
     <button class="${view.name==='txns'?'on':''}" data-nav="txns"><span>交易紀錄</span></button>
-    <button class="${view.name==='settings'?'on':''}" data-nav="settings"><span>設定</span></button>
+    <button class="${view.name==='settings'?'on':''}" data-nav="settings"><span>設定</span></button>`}
   </nav>
   <div class="foot">${ME?`<span title="${esc(ME.name||'')}">${esc(ME.email)}</span><br>${logoutForm()} · `:(online?'資料存在程式旁的 data 資料夾<br>':'離線模式<br>')}${D.txns.length} 筆紀錄</div>`;
 }
@@ -1063,7 +1203,7 @@ function txnDesc(t){
     case'split':return{what:`${esc(assetName(t.symbol))} 分割：${fmtQty(+t.den)} 股 → ${fmtQty(+t.num)} 股`,where:'所有投資組合',amt:''};
     case'deposit':return{what:'存入現金',where:an(t.account),amt:`<span class="up">${fmtMoney(+t.amount,acur(t.account),true)}</span>`};
     case'withdraw':return{what:'提領現金',where:an(t.account),amt:`<span class="down">${fmtMoney(-t.amount,acur(t.account),true)}</span>`};
-    case'exchange':return{what:`換匯（匯率 ${fmtQty(+t.amountIn/+t.amountOut)}）`,where:`${an(t.from)} → ${an(t.to)}`,amt:`${fmtMoney(-t.amountOut,acur(t.from),true)} / ${fmtMoney(+t.amountIn,acur(t.to),true)}`};
+    case'exchange':return{what:(acur(t.from)===acur(t.to)?'帳戶間轉帳':`換匯（匯率 ${fmtQty(+(t.amountIn/t.amountOut).toPrecision(6))}）`)+(t.fee>0?`，手續費 ${fmtMoney(t.fee,acur(t.from))}`:''),where:`${an(t.from)} → ${an(t.to)}`,amt:`${fmtMoney(-t.amountOut,acur(t.from),true)} / ${fmtMoney(+t.amountIn,acur(t.to),true)}`};
   }
   return{what:'',where:'',amt:''};
 }
@@ -1071,37 +1211,37 @@ function tagCls(t){return t==='buy'||t==='deposit'||t==='dividend'?'buy':t==='se
 function txnListHTML(list,compact=false){
   if(!list.length)return'<div class="muted">沒有紀錄。</div>';
   return`<div class="tablewrap"><table><thead><tr><th class="l">時間</th><th class="l">類型</th><th class="l">內容</th><th class="l">組合／帳戶</th><th>金額</th>${compact?'':'<th class="l">備註</th>'}<th></th></tr></thead><tbody>${
-    list.map(t=>{const d=txnDesc(t);return`<tr><td class="l num">${fmtDate(t.date)}</td><td class="l"><span class="tag ${tagCls(t.type)}">${TX_LABEL[t.type]}</span></td><td class="l">${d.what}</td><td class="l muted">${d.where}</td><td class="num">${d.amt}</td>${compact?'':`<td class="l muted" style="white-space:normal;max-width:220px">${esc(t.note||'')}</td>`}<td><span class="rowacts" data-tx="${esc(t.id)}"><button class="btn sm ghost" data-edit="${esc(t.id)}">編輯</button><button class="btn sm ghost danger" data-del="${esc(t.id)}">刪除</button></span></td></tr>`;}).join('')
+    list.map(t=>{const d=txnDesc(t);return`<tr><td class="l num">${fmtDate(t.date)}</td><td class="l"><span class="tag ${tagCls(t.type)}">${txLabel(t)}</span></td><td class="l">${d.what}</td><td class="l muted">${d.where}</td><td class="num">${d.amt}</td>${compact?'':`<td class="l muted" style="white-space:normal;max-width:220px">${esc(t.note||'')}</td>`}<td><span class="rowacts" data-tx="${esc(t.id)}"><button class="btn sm ghost" data-edit="${esc(t.id)}">編輯</button><button class="btn sm ghost danger" data-del="${esc(t.id)}">刪除</button></span></td></tr>`;}).join('')
   }</tbody></table></div>`;
 }
 
 /* ---------- 總覽 ---------- */
 function overviewHTML(){
-  if(!D.txns.length&&!D.accounts.length&&!D.portfolios.length){
+  if(!accts('invest').length&&!D.portfolios.length&&!D.txns.some(t=>t.symbol)){
     return`<section class="card"><div class="empty" style="border:0;padding:12px 4px;text-align:left">
-      <h2 style="color:var(--fg)">開始記帳</h2><p style="margin:6px 0 0">依序完成三步，總覽就會出現資產走勢與損益。也可以先載入範例資料看看各頁面長什麼樣子。</p>
+      <h2 style="color:var(--fg)">開始記錄投資</h2><p style="margin:6px 0 0">依序完成三步，總覽就會出現資產走勢與損益。日常收支請切換到「記帳」。</p>
       <div class="onboard">
-        <div class="st"><b>1. 建立錢包帳戶</b>例如「台幣活存 TWD」「複委託 USD」，並存入現有現金。<div style="margin-top:10px"><button class="btn sm" data-act="newAccount">建立帳戶</button></div></div>
+        <div class="st"><b>1. 建立投資帳戶</b>例如「台股交割戶 TWD」「複委託 USD」，並填入現有現金。<div style="margin-top:10px"><button class="btn sm" data-act="newAccount">建立帳戶</button></div></div>
         <div class="st"><b>2. 建立投資組合</b>例如「長期持有」「加密貨幣」。可建立多個，倉位可互相轉移。<div style="margin-top:10px"><button class="btn sm" data-act="newPortfolio">建立投資組合</button></div></div>
-        <div class="st"><b>3. 記錄買賣</b>搜尋股票、加密貨幣、黃金、原油、債券 ETF，買入會自動從錢包扣款。<div style="margin-top:10px"><button class="btn sm primary" data-act="newTx">新增交易</button></div></div>
+        <div class="st"><b>3. 記錄買賣</b>搜尋股票、加密貨幣、黃金、原油、債券 ETF，買入會自動從投資帳戶扣款。<div style="margin-top:10px"><button class="btn sm primary" data-act="newTx">新增交易</button></div></div>
       </div>
-      <div style="margin-top:16px"><button class="btn" data-act="sample">載入範例資料</button></div></div></section>`;
+      ${isEmpty()?'<div style="margin-top:16px"><button class="btn" data-act="sample">載入範例資料</button></div>':''}</div></section>`;
   }
   const O=overview();const S=O.P.S;
   const items=ui.allocBy==='portfolio'?portfolioAllocItems(O):allocItems(O.P.rows,O.cashB,ui.allocBy);
   const pcards=D.portfolios.map((p,i)=>{const s=positions(p.id,O.B).S;return`<button class="pcard" data-nav="portfolio" data-id="${p.id}"><span class="h"><i class="dot" style="width:8px;height:8px;border-radius:50%;background:${pColor(i)}"></i>${esc(p.name)}</span><span class="v">${fmtMoney(s.value)}</span><span class="num sub2 ${cls(s.ch24)}">24h ${fmtPct(s.ch24Pct)}</span><span class="num sub2 ${cls(s.pnl)}">損益 ${fmtMoney(s.pnl,base(),true)} (${fmtPct(s.pnlPct)})</span></button>`;}).join('')||'<div class="muted">還沒有投資組合。</div>';
   return`<div class="stack">
-  <section class="card hero"><div><div class="label">總資產淨值（持倉＋現金）</div><div class="big">${fmtMoney(O.total)}</div>
+  <section class="card hero"><div><div class="label">投資總資產（持倉＋現金）</div><div class="big">${fmtMoney(O.total)}</div>
     <div class="num"><span class="${cls(S.ch24)}">${fmtMoney(S.ch24,base(),true)} (${fmtPct(S.ch24Pct)})</span> <span class="muted">24h 持倉變動</span></div>
     ${O.missing.length?`<div class="err" style="margin-top:6px">缺少價格或匯率，沒有計入總額：${esc(O.missing.join('、'))}。按「刷新」再試一次。</div>`:''}</div>
     <div class="kpis">
       <div class="kpi"><div class="label">持倉市值</div><div class="v">${fmtMoney(S.value)}</div><div class="s muted">成本 ${fmtMoney(S.cost)}</div></div>
-      <div class="kpi"><div class="label">錢包現金</div><div class="v">${fmtMoney(O.cashB)}</div><div class="s muted">${D.accounts.length} 個帳戶</div></div>
+      <div class="kpi"><div class="label">投資帳戶現金</div><div class="v">${fmtMoney(O.cashB)}</div><div class="s muted">${O.C.length} 個帳戶</div></div>
       <div class="kpi"><div class="label">未實現損益</div><div class="v ${cls(S.unreal)}">${fmtMoney(S.unreal,base(),true)}</div><div class="s ${cls(S.unreal)}">${fmtPct(S.unrealPct)}</div></div>
       <div class="kpi"><div class="label">總損益（含已實現、配息${fxOn()?'、匯率':''}）</div><div class="v ${cls(S.pnl)}">${fmtMoney(S.pnl,base(),true)}</div><div class="s ${cls(S.pnl)}">${fmtPct(S.pnlPct)}</div>${fxLine(S)}</div>
     </div>${fxOn()&&bookFx(base()).approx?'<div class="muted" style="grid-column:1/-1;font-size:12px">部分交易當時的匯率還沒取得，暫時用目前匯率估算（連線後按「刷新」）。</div>':''}</section>
   ${corpCardHTML()}
-  ${chartCardHTML('ch-all','資產走勢',true)}
+  ${chartCardHTML('ch-all','投資走勢',true)}
   <div class="grid2">${allocHTML('dn-all',items,true)}
     <section class="card"><div class="card-h"><h2>投資組合</h2><button class="btn sm" data-act="newPortfolio">＋ 新增</button></div><div class="pcards">${pcards}</div></section></div>
   <section class="card"><div class="card-h"><h2>全部持倉</h2><span class="muted sub2">跨所有投資組合合併計算，平均成本法</span></div>${holdingsTableHTML(O.P.rows,null)}</section>
@@ -1134,41 +1274,34 @@ function portfolioHTML(pid){
   </div>`;
 }
 
-/* ---------- 錢包 ---------- */
+/* ---------- 投資帳戶 ---------- */
 function walletHTML(){
-  const B=book();const C=cashRows(B);const tot=sum(C,'balB');
-  const cards=C.map(({acct:a,bal,balB})=>`<div class="acct"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(a.name)}</b><span class="tag">${esc(a.currency)}</span></div>
+  const B=book();const all=cashRows(B),C=all.filter(c=>!c.acct.exclude);const tot=sum(C,'balB');
+  const cards=all.map(({acct:a,bal,balB})=>`<div class="acct"><div class="ah">${icon(a.icon)}<span class="t"><b>${esc(a.name)}</b><small>${KINDS[a.kind].n} · ${esc(a.currency)}</small></span>${a.exclude?'<span class="tag">不計入總資產</span>':''}</div>
     <div class="bal ${bal<-1e-9?'neg':''}">${fmtMoney(bal,a.currency)}</div>
     <div class="muted sub2 num">${a.currency!==base()?'≈ '+fmtMoney(balB):'&nbsp;'}</div>
-    ${bal<-1e-9?'<div class="err">餘額為負：買入金額超過帳戶現金</div>':''}
+    ${bal<-1e-9&&!owes(a.kind)?'<div class="muted sub2">餘額是負數。如果不是融資或借款，請檢查是否漏記存入。</div>':''}
     <div class="acts"><button class="btn sm" data-wallet="deposit" data-acct="${a.id}">存入</button><button class="btn sm" data-wallet="withdraw" data-acct="${a.id}">提領</button><button class="btn sm" data-wallet="exchange" data-acct="${a.id}">換匯／轉帳</button><button class="btn sm ghost" data-editacct="${a.id}">編輯</button></div></div>`).join('');
-  if(ui.walletAcct&&!D.accounts.some(a=>a.id===ui.walletAcct))ui.walletAcct='';   // 帳戶已刪除
+  if(ui.walletAcct&&!accts('invest').some(a=>a.id===ui.walletAcct))ui.walletAcct='';   // 帳戶已刪除或改到記帳板塊
   const sel=ui.walletAcct;
   const ledger=walletLedger(sel);
-  const opts=`<option value="">全部帳戶</option>`+D.accounts.map(a=>`<option value="${esc(a.id)}" ${sel===a.id?'selected':''}>${esc(a.name)}</option>`).join('');
+  const opts=`<option value="">全部帳戶</option>`+accts('invest').map(a=>`<option value="${esc(a.id)}" ${sel===a.id?'selected':''}>${esc(a.name)}</option>`).join('');
   return`<div class="stack">
-  <section class="card hero"><div><div class="label">現金合計（換算 ${esc(base())}）</div><div class="big">${fmtMoney(tot)}</div><div class="muted">買入會從選定帳戶扣款，賣出會入帳。</div></div>
+  <section class="card hero"><div><div class="label">現金合計（換算 ${esc(base())}）</div><div class="big">${fmtMoney(tot)}</div><div class="muted">買入會從選定帳戶扣款，賣出會入帳。不含「記帳」板塊的帳戶。</div></div>
   <div class="kpis kc${Math.min(4,Math.max(1,usedAcctCurs(C).length))}">${usedAcctCurs(C).slice(0,4).map(c=>`<div class="kpi"><div class="label">${esc(c)}</div><div class="v">${fmtMoney(C.filter(x=>x.acct.currency===c).reduce((s,x)=>s+x.bal,0),c)}</div></div>`).join('')||'<div class="kpi muted">尚無帳戶</div>'}</div></section>
-  <section class="card"><div class="card-h"><h2>帳戶</h2><button class="btn sm" data-act="newAccount">＋ 新增帳戶</button></div>${cards?`<div class="accts">${cards}</div>`:'<div class="empty">還沒有錢包帳戶。新增一個並存入現金，買入資產時就能從這裡扣款。</div>'}</section>
+  <section class="card"><div class="card-h"><h2>帳戶</h2><button class="btn sm" data-act="newAccount">＋ 新增帳戶</button></div>${cards?`<div class="accts">${cards}</div>`:'<div class="empty">還沒有投資帳戶。新增一個並存入現金，買入資產時就能從這裡扣款。</div>'}</section>
   <section class="card"><div class="card-h"><h2>現金明細</h2><select class="sel auto" id="walletSel">${opts}</select></div>${ledger}</section></div>`;
 }
 function usedAcctCurs(C){return[...new Set(C.map(x=>x.acct.currency))];}
 function walletLedger(acctId){
   const rows=[];const bal={};
   for(const t of sortedTxns()){
-    const mv=[];
-    if(t.type==='deposit')mv.push([t.account,+t.amount]);
-    else if(t.type==='withdraw')mv.push([t.account,-t.amount]);
-    else if(t.type==='exchange'){mv.push([t.from,-t.amountOut]);mv.push([t.to,+t.amountIn]);}
-    else if(t.type==='buy'&&t.account)mv.push([t.account,-(+t.cashAmount||0)]);
-    else if(t.type==='sell'&&t.account)mv.push([t.account,+t.cashAmount||0]);
-    else if(t.type==='dividend'&&t.account)mv.push([t.account,+t.cashAmount||0]);
-    for(const[a,v]of mv){bal[a]=(bal[a]||0)+v;if(!acctId||a===acctId)rows.push({t,a,v,bal:bal[a]});}
+    for(const[a,v]of cashMoves(t)){if(acct(a)?.scope==='life')continue;bal[a]=(bal[a]||0)+v;if(!acctId||a===acctId)rows.push({t,a,v,bal:bal[a]});}
   }
   if(!rows.length)return'<div class="muted">沒有現金異動。</div>';
   const cur=a=>D.accounts.find(x=>x.id===a)?.currency||'';
   return`<div class="tablewrap"><table><thead><tr><th class="l">時間</th><th class="l">帳戶</th><th class="l">類型</th><th class="l">說明</th><th>金額</th><th>餘額</th><th></th></tr></thead><tbody>${
-    rows.reverse().slice(0,200).map(r=>`<tr><td class="l num">${fmtDate(r.t.date)}</td><td class="l">${esc(D.accounts.find(x=>x.id===r.a)?.name||'—')}</td><td class="l"><span class="tag ${tagCls(r.t.type)}">${TX_LABEL[r.t.type]}</span></td><td class="l muted" style="white-space:normal">${r.t.symbol?esc(assetName(r.t.symbol))+(r.t.type==='dividend'?' 配息':' × '+fmtQty(+r.t.qty)):''} ${esc(r.t.note||'')}</td><td class="num ${cls(r.v)}">${fmtMoney(r.v,cur(r.a),true)}</td><td class="num">${fmtMoney(r.bal,cur(r.a))}</td><td><span class="rowacts" data-tx="${esc(r.t.id)}"><button class="btn sm ghost" data-edit="${esc(r.t.id)}">編輯</button><button class="btn sm ghost danger" data-del="${esc(r.t.id)}">刪除</button></span></td></tr>`).join('')
+    rows.reverse().slice(0,200).map(r=>`<tr><td class="l num">${fmtDate(r.t.date)}</td><td class="l">${esc(D.accounts.find(x=>x.id===r.a)?.name||'—')}</td><td class="l"><span class="tag ${tagCls(r.t.type)}">${txLabel(r.t)}</span></td><td class="l muted" style="white-space:normal">${r.t.symbol?esc(assetName(r.t.symbol))+(r.t.type==='dividend'?' 配息':' × '+fmtQty(+r.t.qty)):r.t.type==='exchange'?`${aName(r.t.from)} → ${aName(r.t.to)}${r.t.fee>0?'（含手續費 '+fmtMoney(r.t.fee,cur(r.t.from))+'）':''}`:''} ${esc(r.t.note||'')}</td><td class="num ${cls(r.v)}">${fmtMoney(r.v,cur(r.a),true)}</td><td class="num">${fmtMoney(r.bal,cur(r.a))}</td><td><span class="rowacts" data-tx="${esc(r.t.id)}"><button class="btn sm ghost" data-edit="${esc(r.t.id)}">編輯</button><button class="btn sm ghost danger" data-del="${esc(r.t.id)}">刪除</button></span></td></tr>`).join('')
   }</tbody></table></div>`;
 }
 
@@ -1176,7 +1309,7 @@ function walletLedger(acctId){
 function filteredTxns(){
   const f=ui.txFilter;
   if(f.pid&&!D.portfolios.some(p=>p.id===f.pid))f.pid='';
-  let list=sortedTxns().slice().reverse();
+  let list=sortedTxns().filter(isInvestTx).reverse();
   if(f.type)list=list.filter(t=>t.type===f.type);
   if(f.pid)list=list.filter(t=>t.portfolio===f.pid||t.from===f.pid||t.to===f.pid);
   if(f.q){const q=f.q.toLowerCase();list=list.filter(t=>(assetName(t.symbol||'')+' '+(t.symbol||'')+' '+(t.note||'')).toLowerCase().includes(q));}
@@ -1189,7 +1322,7 @@ function txListBody(){
 function txnsHTML(){
   const f=ui.txFilter;
   return`<section class="card"><div class="card-h"><div class="filters">
-    <select class="sel" id="fType"><option value="">所有類型</option>${Object.entries(TX_LABEL).map(([k,v])=>`<option value="${k}" ${f.type===k?'selected':''}>${v}</option>`).join('')}</select>
+    <select class="sel" id="fType"><option value="">所有類型</option>${Object.entries(TX_LABEL).filter(([k])=>k!=='expense'&&k!=='income').map(([k,v])=>`<option value="${k}" ${f.type===k?'selected':''}>${k==='exchange'?'轉帳／換匯':v}</option>`).join('')}</select>
     <select class="sel" id="fPid"><option value="">所有組合</option>${D.portfolios.map(p=>`<option value="${esc(p.id)}" ${f.pid===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>
     <input class="inp" id="fQ" placeholder="搜尋代號或備註" value="${esc(f.q)}">
   </div><div class="filters"><button class="btn sm" data-act="corpCheck">檢查配息與分割</button><button class="btn sm" data-act="newDiv">＋ 配息</button><button class="btn sm" data-act="newSplit">＋ 分割</button></div></div><div id="txList">${txListBody()}</div></section>`;
@@ -1199,9 +1332,10 @@ function txnsHTML(){
 function settingsHTML(){
   const s=D.settings;
   return`<div class="stack">
+  <section class="card"><div class="card-h"><h2>記帳怎麼記</h2><button class="btn sm" data-nav="cats">管理收支類別</button></div>${lifeHelp()}</section>
   <section class="card"><h2 style="margin-bottom:12px">顯示</h2><div class="form">
     <label class="field"><span>總覽換算幣別</span><select class="sel" id="sBase">${usedCurrencies().map(c=>`<option ${c===s.base?'selected':''}>${esc(c)}</option>`).join('')}</select></label>
-    <label class="field"><span>漲跌顏色</span><select class="sel" id="sColor"><option value="greenUp" ${s.colorMode==='greenUp'?'selected':''}>綠漲紅跌（國際 / 加密貨幣慣例）</option><option value="redUp" ${s.colorMode==='redUp'?'selected':''}>紅漲綠跌（台股慣例）</option></select></label>
+    <label class="field"><span>漲跌顏色（投資）</span><select class="sel" id="sColor"><option value="greenUp" ${s.colorMode==='greenUp'?'selected':''}>綠漲紅跌（國際 / 加密貨幣慣例）</option><option value="redUp" ${s.colorMode==='redUp'?'selected':''}>紅漲綠跌（台股慣例）</option></select></label>
     <label class="field"><span>外幣資產的損益</span><select class="sel" id="sFx"><option value="0" ${fxOn()?'':'selected'}>不計匯率變動（成本用目前匯率換算）</option><option value="1" ${fxOn()?'selected':''}>計入匯率變動（成本用交易當時的匯率）</option></select><span class="hint">例：用 30 的匯率買美股、現在匯率 32，計入時這 2 元的匯差會算進損益。</span></label>
     <label class="field"><span>自動刷新行情</span><select class="sel" id="sAuto">${[[0,'關閉'],[30,'每 30 秒'],[60,'每 1 分鐘'],[300,'每 5 分鐘'],[900,'每 15 分鐘']].map(([v,l])=>`<option value="${v}" ${+s.autoRefresh===v?'selected':''}>${l}</option>`).join('')}</select></label>
   </div></section>
@@ -1209,7 +1343,7 @@ function settingsHTML(){
   <section class="card"><h2 style="margin-bottom:6px">備份</h2><p class="muted" style="margin:0 0 12px">${ME?"資料存在伺服器上你的帳號裡（"+esc(ME.email)+"），每天自動備份。換裝置只要用同一個 Google 帳號登入。":"資料存在程式旁的 data 資料夾（portfolio_data.json）。每次存檔前會留一份 backup，另外每天在 data\\backups 保留一份（最多 30 天）。"}匯出的 JSON 可以在電腦版和網站版之間互相匯入。</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="export">匯出 JSON</button><label class="btn">匯入 JSON<input type="file" id="importFile" accept="application/json,.json" hidden></label></div></section>
   <section class="card"><h2 style="margin-bottom:10px">代號對照（TradingView → 本程式）</h2>${helpHTML()}</section>
-  <section class="card"><h2 style="margin-bottom:6px">清除資料</h2><p class="muted" style="margin:0 0 12px">刪除所有帳戶、組合、交易與紀錄。建議先匯出備份。</p><span id="wipeBox"><button class="btn danger" data-act="wipe">清除全部資料</button></span></section>
+  <section class="card"><h2 style="margin-bottom:6px">清除資料</h2><p class="muted" style="margin:0 0 12px">刪除記帳與投資的所有帳戶、組合與紀錄。建議先匯出備份。</p><span id="wipeBox"><button class="btn danger" data-act="wipe">清除全部資料</button></span></section>
   </div>`;
 }
 function helpHTML(){
@@ -1232,6 +1366,7 @@ function helpHTML(){
 function bindTop(){
   $('#baseSel')?.addEventListener('change',e=>{D.settings.base=e.target.value;commit();});
   $('#refreshBtn')?.addEventListener('click',()=>refresh(true));
+  $('#newRecBtn')?.addEventListener('click',()=>openRecordModal());
   $('#newTxBtn')?.addEventListener('click',()=>openTradeModal({portfolio:view.name==='portfolio'?view.id:undefined}));
 }
 function afterRender(){
@@ -1245,6 +1380,12 @@ function afterRender(){
     drawSeries('ch-p',view.id);
     const P=positions(view.id,book());drawDonut('dn-p',allocItems(P.rows,0,ui.allocBy==='portfolio'?'asset':ui.allocBy));
   }
+  if(view.name==='stats'&&$('#lf-bar'))drawStats();
+  $('#settledTog')?.addEventListener('change',e=>{ui.showSettled=e.target.checked;render();});
+  for(const[id,k]of[['rfType','type'],['rfCat','cat'],['rfAcct','acct']])$('#'+id)?.addEventListener('change',e=>{ui.recFilter[k]=e.target.value;ui.recLimit=100;$('#recList').innerHTML=recBody();});
+  const rq=$('#rfQ');
+  if(rq){const upd=debounce(()=>{ui.recFilter.q=rq.value.trim();ui.recLimit=100;const box=$('#recList');if(box)box.innerHTML=recBody();},250);
+    rq.addEventListener('input',e=>{if(!e.isComposing)upd();});rq.addEventListener('compositionend',upd);}
   $('#closedTog')?.addEventListener('change',e=>{ui.showClosed=e.target.checked;render();});
   $('#walletSel')?.addEventListener('change',e=>{ui.walletAcct=e.target.value;render();});
   $('#fType')?.addEventListener('change',e=>{ui.txFilter.type=e.target.value;ui.txLimit=200;$('#txList').innerHTML=txListBody();});
@@ -1267,15 +1408,25 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-open]');if(!b)return;
   if(b.closest('.overlay'))return; // 對話框自己處理
   const d=b.dataset;
-  if(d.nav){view={name:d.nav,id:d.id||null};if(d.nav==='txns'&&d.pid)ui.txFilter.pid=d.pid;ui.open=null;render();window.scrollTo(0,0);return;}
+  if(d.board){if(d.board===ui.board&&view.name!=='settings')return;view={name:d.board==='life'?'home':'overview',id:null};ui.open=null;render();window.scrollTo(0,0);return;}
+  if(d.per){ui.recAll=d.per==='all';if(!ui.recAll)ui.per.unit=d.per;ui.recLimit=100;render();return;}
+  if(d.pmove){if(d.pmove==='0')ui.per.at=null;else movePeriod(+d.pmove);ui.recLimit=100;render();return;}
+  if(d.statkind){ui.statKind=d.statkind;render();return;}
+  if(d.qcat){openRecordModal({type:'expense',category:d.qcat});return;}
+  if(d.acctact){acctAction(d.acctact,d.acct);return;}
+  if(d.catgo){if(d.month)ui.per={unit:'month',at:null};ui.recAll=false;ui.recFilter={type:'',cat:d.catgo,acct:'',q:''};ui.recLimit=100;view={name:'records',id:null};render();window.scrollTo(0,0);return;}
+  if(d.newcat){openCatModal(null,d.newcat);return;}
+  if(d.catedit){const c=D.categories.find(x=>x.id===d.catedit);if(c)openCatModal(c,c.type);return;}
+  if(d.catmove){moveCat(d.catmove,+d.n);return;}
+  if(d.nav){view={name:d.nav,id:d.id||null};if(d.nav==='records'){ui.recFilter={type:'',cat:'',acct:d.acct||'',q:''};ui.recAll=!!d.acct;ui.recLimit=100;}if(d.nav==='txns'&&d.pid)ui.txFilter.pid=d.pid;ui.open=null;render();window.scrollTo(0,0);return;}
   if(d.range){ui.range=d.range;$$('[data-range]').forEach(x=>x.classList.toggle('on',x.dataset.range===ui.range));
     if($('#ch-all'))drawSeries('ch-all',null);if($('#ch-p'))drawSeries('ch-p',view.id);return;}
   if(d.wpick){openWalletPick(d.wpick);return;}
-  if(d.wset){const pop=b.closest('.wpop');if(!pop)return;$$('[data-wacct]',pop).forEach(x=>{x.checked=d.wset==='all';});setCashAccts(pop.dataset.for,d.wset==='all'?D.accounts.map(a=>a.id):[]);return;}
+  if(d.wset){const pop=b.closest('.wpop');if(!pop)return;$$('[data-wacct]',pop).forEach(x=>{x.checked=d.wset==='all';});setCashAccts(pop.dataset.for,d.wset==='all'?cashAccts().map(a=>a.id):[]);return;}
   if(d.alloc){ui.allocBy=d.alloc;render();return;}
   if(d.quick){openTradeModal({symbol:d.quick,portfolio:view.name==='portfolio'?view.id:undefined});return;}
   if(d.editasset){openAssetModal(d.editasset);return;}
-  if(d.edit){const t=D.txns.find(x=>x.id===d.edit);if(t)(['buy','sell','transfer'].includes(t.type)?openTradeModal({txn:t}):['dividend','split'].includes(t.type)?openCorpModal({txn:t}):openWalletModal({txn:t}));return;}
+  if(d.edit){const t=D.txns.find(x=>x.id===d.edit);if(t)(['buy','sell','transfer'].includes(t.type)?openTradeModal({txn:t}):['dividend','split'].includes(t.type)?openCorpModal({txn:t}):ui.board==='life'?openRecordModal({txn:t}):openWalletModal({txn:t}));return;}
   if(d.del){const box=b.closest('[data-tx]');box.innerHTML=`<span class="confirm"><span class="sub2">確定刪除？</span><button class="btn sm danger" data-delok="${d.del}">刪除</button><button class="btn sm ghost" data-delno>取消</button></span>`;return;}
   if(d.delok){
     const rest=D.txns.filter(x=>x.id!==d.delok);const pr=ledgerProblem(rest);
@@ -1295,7 +1446,7 @@ document.addEventListener('click',e=>{
     case'renamePortfolio':openPortfolioModal(D.portfolios.find(p=>p.id===view.id));break;
     case'delPortfolio':{const id=view.id;const n=D.txns.filter(t=>t.portfolio===id).length;const x=D.txns.filter(t=>t.from===id||t.to===id).length;
       const cashN=D.txns.filter(t=>t.portfolio===id&&t.account).length;
-      $('#pdel').innerHTML=`<span class="confirm"><span class="sub2">${n?`會刪除 ${n} 筆買賣${cashN?`（錢包餘額會跟著變動）`:''}；`:''}${x?`${x} 筆轉移會改成「外部」；`:''}確定？</span><button class="btn sm danger" data-act="delPortfolioOk">刪除</button><button class="btn sm ghost" data-delno>取消</button></span>`;break;}
+      $('#pdel').innerHTML=`<span class="confirm"><span class="sub2">${n?`會刪除 ${n} 筆買賣${cashN?`（投資帳戶餘額會跟著變動）`:''}；`:''}${x?`${x} 筆轉移會改成「外部」；`:''}確定？</span><button class="btn sm danger" data-act="delPortfolioOk">刪除</button><button class="btn sm ghost" data-delno>取消</button></span>`;break;}
     case'delPortfolioOk':{
       const id=view.id;
       // 與其他組合之間的轉移改成與「外部」之間：從這個組合轉出去的，用當時的平均成本當成本價
@@ -1314,11 +1465,18 @@ document.addEventListener('click',e=>{
     case'newSplit':openCorpModal({type:'split'});break;
     case'corpSkipAll':{const mx={};for(const c of CORP)mx[c.sym]=Math.max(mx[c.sym]||0,c.t);D.dismissed=[...(D.dismissed||[]),...Object.entries(mx).map(([k,v])=>`before|${k}|${v}`)];}CORP=[];toast('已全部忽略，之後可在交易紀錄頁重新檢查');commit();break;
     case'moreTx':ui.txLimit=(ui.txLimit||200)+200;$('#txList').innerHTML=txListBody();break;
-    case'newAccount':openAccountModal();break;
+    case'newAccount':openAccountModal(null,{scope:'invest'});break;
+    case'newLifeAccount':openAccountModal(null,{scope:'life'});break;
+    case'quickAccts':quickAccts();break;
+    case'newRec':openRecordModal();break;
+    case'newIncome':openRecordModal({type:'income'});break;
+    case'newTransfer':openRecordModal({type:'exchange'});break;
+    case'monthStats':ui.per={unit:'month',at:null};ui.statKind='expense';view={name:'stats',id:null};render();window.scrollTo(0,0);break;
+    case'moreRec':ui.recLimit+=200;$('#recList').innerHTML=recBody();break;
     case'sample':loadSample();break;
     case'export':exportJSON();break;
     case'wipe':$('#wipeBox').innerHTML=`<span class="confirm"><span>確定清除全部？無法復原。</span><button class="btn danger" data-act="wipeOk">清除</button><button class="btn ghost" data-delno>取消</button></span>`;break;
-    case'wipeOk':{const keep=D.settings;D=blank();D.settings=keep;Q={};FX={USD:1};view={name:'overview'};toast('已清除');commit();break;}
+    case'wipeOk':{const keep=D.settings;D=blank();D.settings=keep;Q={};FX={USD:1};view=homeView();toast('已清除');commit();refresh();break;}
   }
 });
 document.addEventListener('change',e=>{
@@ -1343,8 +1501,11 @@ function modal(title,body,mount){
   setTimeout(()=>ov.querySelector('input:not([type=hidden]),select')?.focus(),30);
   return close;
 }
-const pOpts=(sel,withExt)=>(withExt?`<option value="ext" ${sel==='ext'?'selected':''}>外部（錢包以外，如交易所、他人轉入）</option>`:'')+D.portfolios.map(p=>`<option value="${esc(p.id)}" ${sel===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
-const aOpts=(sel,none)=>(none?`<option value="">不連動錢包</option>`:'')+D.accounts.map(a=>`<option value="${esc(a.id)}" ${sel===a.id?'selected':''}>${esc(a.name)}（${esc(a.currency)}）</option>`).join('');
+const pOpts=(sel,withExt)=>(withExt?`<option value="ext" ${sel==='ext'?'selected':''}>外部（組合以外，如交易所、他人轉入）</option>`:'')+D.portfolios.map(p=>`<option value="${esc(p.id)}" ${sel===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+const aOpt=(a,sel)=>`<option value="${esc(a.id)}" ${sel===a.id?'selected':''}>${ICONS[a.icon]} ${esc(a.name)}（${esc(a.currency)}）</option>`;
+// 只列出同一個板塊的帳戶；正在編輯的紀錄用到別的帳戶時也要列出來，否則存檔會默默換掉
+const aOpts=(sel,none,scope='invest')=>(none?`<option value="">不連動帳戶</option>`:'')+D.accounts.filter(a=>a.scope===scope||a.id===sel).map(a=>aOpt(a,sel)).join('');
+const aOptsAll=sel=>[['life','記帳'],['invest','投資']].map(([s,l])=>accts(s).length?`<optgroup label="${l}">${accts(s).map(a=>aOpt(a,sel)).join('')}</optgroup>`:'').join('');
 const curOpts=(sel,other)=>[...new Set([...CURRENCIES,sel].filter(Boolean))].map(c=>`<option ${c===sel?'selected':''}>${esc(c)}</option>`).join('')+(other?'<option value="*">其他幣別…</option>':'');
 // 時間欄位：日期用日曆選、時間直接打（1430 或 14:30），旁邊有「現在」。真正的值在隱藏欄位 id（YYYY-MM-DDTHH:MM）
 const dtField=(id,val,label='時間',extra='')=>`<div class="field ${extra}"><span>${label}</span><div class="dtpick"><input class="inp" type="date" data-d aria-label="${label}（日期）"><input class="inp num" data-t inputmode="numeric" maxlength="5" placeholder="時:分" aria-label="${label}（時:分，24 小時制）"><button type="button" class="btn sm ghost" data-now>現在</button></div><input type="hidden" id="${id}" value="${esc(val)}" data-init="${esc(val)}"></div>`;
@@ -1377,27 +1538,6 @@ function openPortfolioModal(p){
       close();commit();});
   });
 }
-function openAccountModal(a){
-  const used=a&&D.txns.some(t=>t.account===a.id||t.from===a.id||t.to===a.id);
-  modal(a?'編輯帳戶':'新增錢包帳戶',`<form id="af" class="form">
-    <label class="field full"><span>帳戶名稱</span><input class="inp" id="aName" required maxlength="40" value="${esc(a?.name||'')}" placeholder="例如：台幣活存、複委託美元"></label>
-    <label class="field"><span>幣別</span><select class="sel" id="aCur" ${used?'disabled':''}>${curOpts(a?.currency||'TWD',!used)}</select>${used?'<span class="hint">已有交易，不能更改幣別</span>':''}</label>
-    <label class="field" id="aCurO" hidden><span>幣別代碼（3 個英文字母）</span><input class="inp" id="aCur2" maxlength="3" placeholder="例如 NZD" autocapitalize="characters"><span class="hint" id="aCurErr"></span></label>
-    ${a?'':`<label class="field full"><span>目前餘額（會記成一筆存入）</span><input class="inp num" id="aInit" type="number" step="any" min="0" placeholder="0"></label>`}
-    <div class="formacts full" style="grid-column:1/-1">${a&&!used?'<button type="button" class="btn ghost danger" id="aDel" style="margin-right:auto">刪除帳戶</button>':''}<button type="button" class="btn ghost" data-close>取消</button><button class="btn primary">${a?'儲存':'建立'}</button></div></form>`,(m,close)=>{
-    $('#aDel',m)?.addEventListener('click',()=>{D.accounts=D.accounts.filter(x=>x.id!==a.id);close();commit();});
-    $('#aCur',m).addEventListener('change',()=>{const o=$('#aCur',m).value==='*';$('#aCurO',m).hidden=!o;if(o)$('#aCur2',m).focus();});
-    $('#af',m).addEventListener('submit',e=>{e.preventDefault();
-      const name=$('#aName',m).value.trim();const c2=$('#aCur2',m).value.trim().toUpperCase();
-      if($('#aCur',m).value==='*'&&!/^[A-Z]{3}$/.test(c2)){$('#aCurErr',m).textContent='請輸入 3 個英文字母，例如 NZD';$('#aCur2',m).focus();return;}
-      const cur=$('#aCur',m).value==='*'?c2:$('#aCur',m).value;
-      const ca=a&&D.accounts.find(x=>x.id===a.id);
-      if(a){if(ca){ca.name=name;if(!used)ca.currency=cur;}}
-      else{const na={id:uid(),name,currency:cur};D.accounts.push(na);const init=+($('#aInit',m).value||0);
-        if(init>0)D.txns.push({id:uid(),seq:D.seq++,type:'deposit',date:new Date().toISOString(),account:na.id,amount:init,note:'期初餘額'});}
-      close();commit();if(!FX[cur])refresh();});
-  });
-}
 function openAssetModal(sym){
   const a=D.assets[sym];
   modal('更新手動資產',`<form id="mf" class="form">
@@ -1418,7 +1558,7 @@ function openTradeModal(opt={}){
   let sel=null;const symInit=ed?.symbol||opt.symbol;
   if(symInit&&D.assets[symInit])sel={...D.assets[symInit]};
   const pid=ed?.portfolio||opt.portfolio||D.portfolios[0].id;
-  const defAcct=ed?ed.account||'':(D.accounts[0]?.id||'');
+  const defAcct=ed?ed.account||'':(accts('invest')[0]?.id||'');
   let cashManual=false;
   // 實際匯率（帳戶金額 ÷ 資產幣別淨額）：編輯舊交易或手動填過金額後沿用，改數量、價格、手續費時不會被換成今天的匯率
   const netOf=(t,q,p,f)=>q*p+(t==='buy'?f:-f);
@@ -1541,7 +1681,7 @@ function openTradeModal(opt={}){
       else{s=`<span>${type==='buy'?'買入總額':'賣出淨額'} <b class="num">${fmtMoney(net,cur)}</b></span>`;
         if(g('tAcct').value){const bal=(B0.cash[g('tAcct').value]||0)+(ed&&ed.account===g('tAcct').value?(ed.type==='buy'?+ed.cashAmount:-ed.cashAmount):0);const cash=+g('tCash').value||0;const after=type==='buy'?bal-cash:bal+cash;
           s+=`<span class="num ${after<0?'neg':'muted'}">帳戶餘額 ${fmtMoney(bal,ac)} → ${fmtMoney(after,ac)}</span>`;}
-        else s+='<span class="muted">不影響錢包</span>';}
+        else s+='<span class="muted">不影響帳戶餘額</span>';}
       g('tSum').innerHTML=s;
     }
     async function autoPrice(){if(ed||!sel||g('tPrice').value)return;const p=sel.manual?+sel.manualPrice:priceOf(sel.symbol);if(ok(p)){g('tPrice').value=+p.toPrecision(10);sync();}}
@@ -1639,7 +1779,7 @@ function openCorpModal(opt={}){
     <label class="field"><span><span>每股配息（<span class="cCur"></span>）</span></span><input class="inp num" id="cPer" type="number" step="any" min="0" value="${esc(ed?.perShare??pre.per??'')}"></label>
     <label class="field"><span><span>配息總額（<span class="cCur"></span>）</span></span><input class="inp num" id="cAmt" type="number" step="any" min="0" value="${esc(ed?.amount??'')}"></label>
     <label class="field full"><span><span>扣稅／手續費（<span class="cCur"></span>）</span></span><input class="inp num" id="cTax" type="number" step="any" min="0" value="${esc(ed?.tax??'')}" placeholder="0"><span class="hint">美股：台灣居民通常被預扣 30% 股息稅。台股：單筆超過 2 萬元會扣 2.11% 補充保費。</span></label>
-    <label class="field"><span>入帳帳戶</span><select class="sel" id="cAcct">${aOpts(ed?ed.account||'':(D.accounts[0]?.id||''),true)}</select></label>
+    <label class="field"><span>入帳帳戶</span><select class="sel" id="cAcct">${aOpts(ed?ed.account||'':(accts('invest')[0]?.id||''),true)}</select></label>
     <label class="field cashf"><span>入帳金額 <button type="button" class="linkbtn" id="cCashAuto">依匯率</button></span><input class="inp num" id="cCash" type="number" step="any" min="0" value="${esc(ed?.cashAmount??'')}"><span class="hint" id="cCashHint"></span></label>
     <label class="field full"><span>備註</span><input class="inp" id="cNote" maxlength="300" value="${esc(ed?.note||'')}"></label>
     <div class="err" id="cErr" style="grid-column:1/-1"></div>
@@ -1808,27 +1948,31 @@ function corpCardHTML(){
 
 /* ---------- 存入 / 提領 / 換匯 ---------- */
 function openWalletModal(opt={}){
-  if(!D.accounts.length){toast('請先建立錢包帳戶');openAccountModal();return;}
+  if(!accts('invest').length){toast('請先建立投資帳戶');openAccountModal(null,{scope:'invest'});return;}
   const ed=opt.txn;let type=ed?.type||opt.type||'deposit';
-  const acct=ed?.account||ed?.from||opt.account||D.accounts[0].id;
+  const acc=ed?.account||ed?.from||opt.account||accts('invest')[0].id;
+  const other=(accts('invest').find(a=>a.id!==acc)||D.accounts.find(a=>a.id!==acc))?.id||acc;
   let inManual=!!ed;
-  modal(ed?'編輯現金紀錄':'錢包',`<div class="seg" id="wType" style="margin-bottom:14px">${['deposit','withdraw','exchange'].map(t=>`<button type="button" data-t="${t}" class="${t===type?'on':''}">${t==='exchange'?'換匯／帳戶間轉帳':TX_LABEL[t]}</button>`).join('')}</div>
+  modal(ed?'編輯現金紀錄':'投資帳戶',`<div class="seg" id="wType" style="margin-bottom:14px">${['deposit','withdraw','exchange'].map(t=>`<button type="button" data-t="${t}" class="${t===type?'on':''}">${t==='exchange'?'轉帳／換匯':TX_LABEL[t]}</button>`).join('')}</div>
   <form id="wf" class="form" novalidate>
-    <label class="field"><span id="wALab">帳戶</span><select class="sel" id="wA">${aOpts(acct)}</select></label>
-    <label class="field ex"><span>轉入帳戶</span><select class="sel" id="wB">${aOpts(ed?.to||D.accounts.find(a=>a.id!==acct)?.id||acct)}</select></label>
+    <label class="field"><span id="wALab">帳戶</span><select class="sel" id="wA"></select></label>
+    <label class="field ex"><span>轉入帳戶</span><select class="sel" id="wB">${aOptsAll(ed?.to||other)}</select></label>
     <label class="field"><span id="wAmtLab">金額</span><input class="inp num" id="wAmt" type="number" step="any" min="0" value="${esc(ed?(ed.amount??ed.amountOut):'')}" required></label>
     <label class="field ex"><span>轉入金額 <button type="button" class="linkbtn" id="wAuto">依匯率</button></span><input class="inp num" id="wIn" type="number" step="any" min="0" value="${esc(ed?.amountIn??'')}"><span class="hint" id="wRate"></span></label>
+    <label class="field ex"><span>手續費（轉出帳戶另外扣）</span><input class="inp num" id="wFee" type="number" step="any" min="0" placeholder="0" value="${esc(ed?.fee||'')}"></label>
     ${dtField('wDate',toLocalInput(ed?.date))}
     <label class="field"><span>備註</span><input class="inp" id="wNote" maxlength="200" value="${esc(ed?.note||'')}"></label>
     <div class="err" id="wErr" style="grid-column:1/-1"></div>
     <div class="formacts" style="grid-column:1/-1"><button type="button" class="btn ghost" data-close>取消</button><button class="btn primary">${ed?'儲存':'確認'}</button></div>
   </form>`,(m,close)=>{
     const g=id=>$('#'+id,m);const cur=id=>D.accounts.find(a=>a.id===id)?.currency;
+    // 存入、提領只列投資帳戶；轉帳可以和記帳板塊的帳戶互轉
+    const setA=()=>{const v=g('wA').value||acc;g('wA').innerHTML=type==='exchange'?aOptsAll(v):aOpts(accts('invest').some(a=>a.id===v)||v===ed?.account?v:accts('invest')[0]?.id);};
     function sync(){const ex=type==='exchange';$$('.ex',m).forEach(x=>x.hidden=!ex);
       g('wALab').textContent=ex?'轉出帳戶':'帳戶';g('wAmtLab').textContent=ex?`轉出金額（${cur(g('wA').value)}）`:`金額（${cur(g('wA').value)}）`;
       if(ex){const ca=cur(g('wA').value),cb=cur(g('wB').value);if(!inManual){const v=conv(+g('wAmt').value||0,ca,cb);g('wIn').value=ok(v)&&+g('wAmt').value?+v.toFixed(DEC0.has(cb)?0:2):'';}
         const a=+g('wAmt').value,b=+g('wIn').value;g('wRate').textContent=a&&b?`實際匯率 1 ${ca} = ${fmtQty(b/a)} ${cb}`:'';}}
-    $$('#wType button',m).forEach(b=>b.addEventListener('click',()=>{type=b.dataset.t;$$('#wType button',m).forEach(x=>x.classList.toggle('on',x===b));sync();}));
+    $$('#wType button',m).forEach(b=>b.addEventListener('click',()=>{type=b.dataset.t;$$('#wType button',m).forEach(x=>x.classList.toggle('on',x===b));setA();sync();}));
     ['wA','wB','wAmt'].forEach(id=>g(id).addEventListener('input',()=>{inManual=false;sync();}));
     g('wIn').addEventListener('input',()=>{inManual=true;sync();});
     g('wAuto').addEventListener('click',()=>{inManual=false;sync();});
@@ -1836,12 +1980,437 @@ function openWalletModal(opt={}){
       const date=dtISO(g('wDate'),ed?.date);if(!date){g('wErr').textContent='請填日期和時間（時間例如 14:30）。';return;}
       const t={id:ed?.id||uid(),seq:ed?.seq??D.seq++,type,date,note:g('wNote').value.trim()};
       if(type==='exchange'){t.from=g('wA').value;t.to=g('wB').value;if(t.from===t.to){g('wErr').textContent='轉出和轉入帳戶不能相同。';return;}
-        t.amountOut=amt;t.amountIn=+g('wIn').value;if(!(t.amountIn>0)){g('wErr').textContent='請填轉入金額。';return;}}
+        t.amountOut=amt;t.fee=Math.max(0,+g('wFee').value||0);t.amountIn=+g('wIn').value;if(!(t.amountIn>0)){g('wErr').textContent='請填轉入金額。';return;}}
       else{t.account=g('wA').value;t.amount=amt;}
       const i=ed?D.txns.findIndex(x=>x.id===ed.id):-1;if(i>=0)D.txns[i]=t;else D.txns.push(t);
       close();toast('已記錄');commit();});
+    setA();sync();
+  });
+}
+
+/* ====================== 生活記帳：計算 ====================== */
+// 收入與支出（換算成總覽幣別，用目前匯率）。轉帳不算收支，只有轉帳手續費算支出
+let _flows=null,_flowsK='';
+function lifeFlows(){
+  const k=DV+'|'+fxVer+'|'+base();if(_flowsK===k)return _flows;
+  const out=[];const am=new Map(D.accounts.map(a=>[a.id,a]));
+  for(const t of sortedTxns()){
+    if(t.type==='expense'||t.type==='income'){const a=am.get(t.account);if(a)out.push({t,kind:t.type,cat:t.category||'',ts:Date.parse(t.date),v:conv(+t.amount||0,a.currency)});}
+    else if(t.type==='exchange'&&t.fee>0){const a=am.get(t.from);if(a?.scope==='life')out.push({t,kind:'expense',cat:FEE_CAT,ts:Date.parse(t.date),v:conv(+t.fee,a.currency)});}
+  }
+  _flows=out;_flowsK=k;return out;
+}
+const lifeTxns=()=>sortedTxns().filter(isLifeTx);
+function catOf(id){return D.categories.find(c=>c.id===id)||(id===FEE_CAT?{id,name:'手續費',icon:'bank'}:{id:'',name:'未分類',icon:'box'});}
+function lifeTotals(){
+  const C=cashRows(book(),'life');const on=C.filter(c=>!c.acct.exclude),off=C.filter(c=>c.acct.exclude);
+  const assets=sum(on.filter(c=>c.balB>0),'balB'),debts=sum(on.filter(c=>c.balB<0),'balB');
+  return{C,assets,debts,net:assets+debts,off,offB:sum(off,'balB'),missing:on.filter(c=>Math.abs(c.bal)>1e-9&&!ok(c.balB)).map(c=>c.acct.name)};
+}
+const WD=['日','一','二','三','四','五','六'];
+function periodOf(unit,at){
+  const d=new Date(at),y=d.getFullYear(),m=d.getMonth(),k=d.getDate();
+  if(unit==='week'){const o=(d.getDay()+6)%7,a=new Date(y,m,k-o),e=new Date(y,m,k-o+6);
+    return{unit,a,b:new Date(y,m,k-o+7),pa:new Date(y,m,k-o-7),label:`${a.getFullYear()}/${pad(a.getMonth()+1)}/${pad(a.getDate())} – ${pad(e.getMonth()+1)}/${pad(e.getDate())}`};}
+  if(unit==='year')return{unit,a:new Date(y,0,1),b:new Date(y+1,0,1),pa:new Date(y-1,0,1),label:`${y} 年`};
+  return{unit:'month',a:new Date(y,m,1),b:new Date(y,m+1,1),pa:new Date(y,m-1,1),label:`${y} 年 ${m+1} 月`};
+}
+// ui.per.at 是 null 時表示「現在」，跨日或跨月會自動跟著走
+const curPeriod=()=>periodOf(ui.per.unit,ui.per.at??Date.now());
+const isNow=p=>{const n=Date.now();return n>=+p.a&&n<+p.b;};
+function movePeriod(n){const p=curPeriod();const at=n>0?+p.b:+p.pa;ui.per.at=isNow(periodOf(p.unit,at))?null:at;}
+function flowSum(a,b){const r={expense:0,income:0};for(const f of lifeFlows())if(f.ts>=+a&&f.ts<+b&&ok(f.v))r[f.kind]+=f.v;return r;}
+function catTotals(p,kind){
+  const m=new Map();for(const f of lifeFlows()){if(f.kind!==kind||f.ts<+p.a||f.ts>=+p.b||!ok(f.v))continue;
+    const c=catOf(f.cat);const r=m.get(c.id)||{c,v:0,n:0};r.v+=f.v;r.n++;m.set(c.id,r);}
+  return[...m.values()].filter(r=>r.v>0).sort((a,b)=>b.v-a.v).map((r,i)=>({...r,color:i<8?pColor(i):cssv('--cash')}));
+}
+// 生活淨資產每天結束時的數字（最後一點是現在）；不含「不計入總資產」的帳戶
+function lifeTrend(p){
+  const now=Date.now();if(+p.a>now)return null;
+  const am=new Map(accts('life').filter(a=>!a.exclude).map(a=>[a.id,a]));const txs=lifeTxns();
+  if(!am.size||!txs.length||Date.parse(txs[0].date)>=Math.min(+p.b,now))return null;
+  const labels=[],values=[];const bal={};let i=0;
+  for(let d=new Date(p.a);+d<+p.b&&+d<=now;){
+    const n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);const end=Math.min(+n,now+1);
+    while(i<txs.length&&Date.parse(txs[i].date)<end){for(const[a,v]of cashMoves(txs[i]))if(am.has(a))bal[a]=(bal[a]||0)+v;i++;}
+    let s=0;for(const a in bal){const v=conv(bal[a],am.get(a).currency);if(ok(v))s+=v;}
+    labels.push(`${pad(d.getMonth()+1)}/${pad(d.getDate())}`);values.push(s);d=n;
+  }
+  return{labels,values};
+}
+
+/* ====================== 生活記帳：畫面 ====================== */
+const icon=(k,c='')=>`<span class="ic ${c}" aria-hidden="true">${ICONS[k]||ICONS.box}</span>`;
+function lifeStartHTML(){
+  return`<section class="card"><h2>開始記帳</h2><p class="muted" style="margin:6px 0 0">先建立放錢的地方，之後每筆花費只要填金額、選類別。</p>
+    <div class="onboard">
+      <div class="st"><b>1. 建立帳戶</b><span class="muted">現金、銀行、信用卡都可以，也能記錄借錢與欠款。</span><div class="startacts"><button class="btn sm primary" data-act="quickAccts">一鍵建立常用帳戶</button><button class="btn sm" data-act="newLifeAccount">自己新增</button></div></div>
+      <div class="st"><b>2. 記一筆</b><span class="muted">按「＋ 記一筆」，填金額、選類別就完成。</span></div>
+      <div class="st"><b>3. 看分析</b><span class="muted">每週、每月、每年花在哪裡，一眼就能看到。</span></div>
+    </div>
+    ${accts('invest').length?'<p class="muted sub2" style="margin:14px 0 0">原本的帳戶都在「投資」板塊。平常生活用的帳戶，可以到「投資 → 投資帳戶 → 編輯」把板塊改成「生活記帳」。</p>':''}
+    ${isEmpty()?'<div style="margin-top:14px"><button class="btn sm ghost" data-act="sample">先載入範例資料看看</button></div>':''}</section>`;
+}
+function homeHTML(){
+  if(!accts('life').length)return lifeStartHTML();
+  const T=lifeTotals(),p=periodOf('month',Date.now()),S=flowSum(p.a,p.b);
+  const n=new Date(),d0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),d1=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1);
+  const today=flowSum(d0,d1);
+  const recent=lifeTxns().reverse();
+  const used={};for(const f of lifeFlows())if(f.kind==='expense'&&f.ts>Date.now()-60*864e5)used[f.cat]=(used[f.cat]||0)+1;
+  const cats=D.categories.filter(c=>c.type==='expense'&&c.id!==FEE_CAT).map((c,i)=>({c,i})).sort((a,b)=>(used[b.c.id]||0)-(used[a.c.id]||0)||a.i-b.i).slice(0,7).map(x=>x.c);
+  return`<div class="stack">
+  <section class="card hero"><div><div class="label">生活淨資產（資產－負債）</div><div class="big ${T.net<0?'neg':''}">${fmtMoney(T.net)}</div>
+    <div class="num muted">資產 ${fmtMoney(T.assets)} · 負債 ${fmtMoney(Math.abs(T.debts))}</div>
+    ${T.missing.length?`<div class="err" style="margin-top:6px">還沒抓到匯率，沒有計入：${esc(T.missing.join('、'))}</div>`:''}</div>
+    <div class="kpis">
+      <div class="kpi"><div class="label">本月支出</div><div class="v exp">${fmtMoney(S.expense)}</div></div>
+      <div class="kpi"><div class="label">本月收入</div><div class="v inc">${fmtMoney(S.income)}</div></div>
+      <div class="kpi"><div class="label">本月結餘</div><div class="v ${S.income-S.expense<0?'exp':''}">${fmtMoney(S.income-S.expense)}</div></div>
+      <div class="kpi"><div class="label">今天支出</div><div class="v">${fmtMoney(today.expense)}</div></div>
+    </div></section>
+  <section class="card"><div class="card-h"><h2>快速記帳</h2><span class="muted sub2">點類別，填金額就完成</span></div>
+    <div class="tiles">${cats.map(c=>`<button class="tile" data-qcat="${esc(c.id)}">${icon(c.icon)}<span>${esc(c.name)}</span></button>`).join('')}<button class="tile" data-act="newIncome">${icon('income')}<span>收入</span></button><button class="tile" data-act="newTransfer">${icon('swap')}<span>轉帳</span></button></div></section>
+  <div class="grid2 wideleft">
+    <section class="card"><div class="card-h"><h2>最近紀錄</h2><button class="btn sm ghost" data-nav="records">全部 →</button></div>${recListHTML(recent,12).html}</section>
+    <div class="stack">
+      <section class="card"><div class="card-h"><h2>帳戶</h2><button class="btn sm ghost" data-nav="accounts">管理 →</button></div>${T.C.filter(c=>!settled(c)).map(c=>`<button class="rec" data-nav="records" data-acct="${esc(c.acct.id)}">${icon(c.acct.icon)}<span class="t"><b>${esc(c.acct.name)}</b><small>${KINDS[c.acct.kind].n}${c.acct.exclude?' · 不計入總資產':''}</small></span><span class="num ${c.bal<-1e-9?'neg':''}">${fmtMoney(c.bal,c.acct.currency)}</span></button>`).join('')}</section>
+      <section class="card"><div class="card-h"><h2>本月支出分類</h2><button class="btn sm ghost" data-act="monthStats">分析 →</button></div>${rankHTML(catTotals(p,'expense').slice(0,5),S.expense,'month')}</section>
+    </div>
+  </div></div>`;
+}
+function rankHTML(rows,tot,mode){
+  if(!rows.length)return'<div class="muted">這段期間沒有紀錄。</div>';
+  return rows.map(r=>`<button class="rec" data-catgo="${esc(r.c.id||'none')}" ${mode==='month'?'data-month="1"':''}>${icon(r.c.icon)}<span class="t"><span class="rk"><b>${esc(r.c.name)}</b><small>${r.n} 筆 · ${fmtPct(r.v/tot,false)}</small></span><span class="bar"><i style="width:${Math.max(1,r.v/tot*100).toFixed(1)}%;background:${r.color}"></i></span></span><span class="num">${fmtMoney(r.v)}</span></button>`).join('');
+}
+const aName=id=>esc(acct(id)?.name||'（已刪除的帳戶）');
+function recRow(t){
+  const cur=id=>acct(id)?.currency||base();let ic,title,sub='',amt;const note=t.note?esc(t.note):'';
+  if(t.type==='expense'||t.type==='income'){const c=catOf(t.category);ic=c.icon;title=esc(c.name);sub=[note,aName(t.account)].filter(Boolean).join(' · ');
+    amt=`<span class="${t.type==='expense'?'exp':'inc'}">${fmtMoney(t.type==='expense'?-t.amount:+t.amount,cur(t.account),true)}</span>`;}
+  else if(t.type==='exchange'){ic='swap';title=txLabel(t);sub=[`${aName(t.from)} → ${aName(t.to)}`,t.fee>0?'手續費 '+fmtMoney(t.fee,cur(t.from)):'',note].filter(Boolean).join(' · ');
+    amt=`<span>${fmtMoney(+t.amountOut,cur(t.from))}</span>`+(cur(t.from)!==cur(t.to)?`<small class="muted">→ ${fmtMoney(+t.amountIn,cur(t.to))}</small>`:'');}
+  else{ic='adjust';title=t.note==='期初餘額'?'期初餘額':'餘額調整';sub=[t.note&&t.note!=='期初餘額'&&t.note!=='餘額調整'?note:'',aName(t.account)].filter(Boolean).join(' · ');
+    amt=`<span class="muted">${fmtMoney(t.type==='withdraw'?-t.amount:+t.amount,cur(t.account),true)}</span>`;}
+  return`<button class="rec" data-edit="${esc(t.id)}" title="點一下可以修改或刪除">${icon(ic)}<span class="t"><b>${title}</b><small>${sub}</small></span><span class="num amt">${amt}</span></button>`;
+}
+// 依日期分組；到達 limit 後把當天列完才停，每天的小計才會完整
+function recListHTML(list,limit=Infinity){
+  if(!list.length)return{html:'<div class="empty">還沒有紀錄。按「＋ 記一筆」開始。</div>',shown:0};
+  const fl=new Map();for(const f of lifeFlows()){const l=fl.get(f.t.id);if(l)l.push(f);else fl.set(f.t.id,[f]);}
+  const days=[];let cur=null,n=0;
+  for(const t of list){const k=fmtDate(t.date,false);
+    if(!cur||cur.k!==k){if(n>=limit)break;cur={k,d:new Date(t.date),l:[],expense:0,income:0};days.push(cur);}
+    cur.l.push(t);n++;for(const f of fl.get(t.id)||[])if(ok(f.v))cur[f.kind]+=f.v;}
+  const td=fmtDate(new Date(),false);
+  return{shown:n,html:days.map(g=>`<div class="recday"><span>${g.k===td?'今天':g.k}（${WD[g.d.getDay()]}）</span><span class="num">${g.income?`<span class="inc">收 ${fmtMoney(g.income)}</span> `:''}${g.expense?`<span class="exp">支 ${fmtMoney(g.expense)}</span>`:''}</span></div>${g.l.map(recRow).join('')}`).join('')};
+}
+function periodNavHTML(all){
+  const a=ui.recAll&&all,p=curPeriod();
+  return`<div class="pernav"><div class="seg">${[['week','週'],['month','月'],['year','年'],...(all?[['all','全部']]:[])].map(([k,l])=>`<button class="${(a?'all':ui.per.unit)===k?'on':''}" data-per="${k}">${l}</button>`).join('')}</div>
+    ${a?'':`<div class="perlab"><button class="btn sm" data-pmove="-1" aria-label="上一期">‹</button><b class="num">${p.label}</b><button class="btn sm" data-pmove="1" aria-label="下一期">›</button>${isNow(p)?'':'<button class="btn sm ghost" data-pmove="0">回到現在</button>'}</div>`}</div>`;
+}
+
+/* ---------- 明細 ---------- */
+function filteredRecs(){
+  const f=ui.recFilter;let list=lifeTxns().reverse();
+  if(f.acct&&!accts('life').some(a=>a.id===f.acct))f.acct='';
+  if(f.cat&&f.cat!=='none'&&!D.categories.some(c=>c.id===f.cat)&&f.cat!==FEE_CAT)f.cat='';
+  if(!ui.recAll){const p=curPeriod(),a=p.a.toISOString(),b=p.b.toISOString();list=list.filter(t=>t.date>=a&&t.date<b);}
+  if(f.type)list=list.filter(t=>f.type==='adjust'?t.type==='deposit'||t.type==='withdraw':t.type===f.type);
+  if(f.acct)list=list.filter(t=>t.account===f.acct||t.from===f.acct||t.to===f.acct);
+  if(f.cat){const ids=new Set(lifeFlows().filter(x=>(catOf(x.cat).id||'none')===f.cat).map(x=>x.t.id));list=list.filter(t=>ids.has(t.id));}
+  if(f.q){const q=f.q.toLowerCase();const nm=id=>acct(id)?.name||'';
+    list=list.filter(t=>[t.note,t.category||t.type==='expense'||t.type==='income'?catOf(t.category).name:'',nm(t.account),nm(t.from),nm(t.to),t.amount??t.amountOut].join(' ').toLowerCase().includes(q));}
+  return list;
+}
+function recBody(){
+  const list=filteredRecs(),ids=new Set(list.map(t=>t.id)),s={expense:0,income:0};
+  // 篩選類別時只加總該類別，轉帳手續費才不會混進別的數字
+  const fc=ui.recFilter.cat;for(const f of lifeFlows())if(ids.has(f.t.id)&&ok(f.v)&&(!fc||(catOf(f.cat).id||'none')===fc))s[f.kind]+=f.v;
+  const R=recListHTML(list,ui.recLimit);
+  return`<div class="recsum"><span>${list.length} 筆</span><span>支出 <b class="num exp">${fmtMoney(s.expense)}</b></span><span>收入 <b class="num inc">${fmtMoney(s.income)}</b></span><span>結餘 <b class="num">${fmtMoney(s.income-s.expense)}</b></span></div>
+    ${list.length?R.html:'<div class="empty">沒有符合的紀錄。</div>'}${list.length>R.shown?`<div style="margin-top:12px;text-align:center"><button class="btn sm" data-act="moreRec">顯示更多（還有 ${list.length-R.shown} 筆）</button></div>`:''}`;
+}
+function recordsHTML(){
+  if(!accts('life').length)return lifeStartHTML();
+  const f=ui.recFilter;const opt=(v,l,s)=>`<option value="${esc(v)}" ${v===s?'selected':''}>${esc(l)}</option>`;
+  const cs=k=>D.categories.filter(c=>c.type===k).map(c=>opt(c.id,ICONS[c.icon]+' '+c.name,f.cat)).join('');
+  return`<section class="card">${periodNavHTML(true)}<div class="filters recfilters">
+    <select class="sel" id="rfType" aria-label="類型">${[['','所有類型'],['expense','支出'],['income','收入'],['exchange','轉帳'],['adjust','餘額調整']].map(([v,l])=>opt(v,l,f.type)).join('')}</select>
+    <select class="sel" id="rfCat" aria-label="類別">${opt('','所有類別',f.cat)}<optgroup label="支出">${cs('expense')}</optgroup><optgroup label="收入">${cs('income')}</optgroup>${opt('none','未分類',f.cat)}</select>
+    <select class="sel" id="rfAcct" aria-label="帳戶">${opt('','所有帳戶',f.acct)}${accts('life').map(a=>opt(a.id,a.name,f.acct)).join('')}</select>
+    <input class="inp" id="rfQ" placeholder="搜尋備註、金額" value="${esc(f.q)}"></div><div id="recList">${recBody()}</div></section>`;
+}
+
+/* ---------- 分析 ---------- */
+function statsHTML(){
+  if(!accts('life').length)return lifeStartHTML();
+  const p=curPeriod(),now=Date.now(),S=flowSum(p.a,p.b),kind=ui.statKind;
+  const cur=isNow(p),P=flowSum(p.pa,cur?Math.min(+p.a,+p.pa+(now-p.a)):p.a);
+  const days=cur?Math.ceil((now-p.a)/864e5)||1:Math.round((p.b-p.a)/864e5);
+  const pn={week:'上週',month:'上個月',year:'去年'}[p.unit];const pl=cur?pn+'同期':{week:'前一週',month:'前一個月',year:'前一年'}[p.unit];
+  const cmp=(a,b)=>!b?`${pl}沒有紀錄`:`比${pl}${a>=b?'多':'少'} ${fmtPct(Math.abs(a/b-1),false)}`;
+  const rows=catTotals(p,kind),tot=S[kind],left=S.income-S.expense;
+  return`<div class="stack">
+  <section class="card">${periodNavHTML(false)}
+    <div class="kpis kc4">
+      <div class="kpi"><div class="label">支出</div><div class="v exp">${fmtMoney(S.expense)}</div><div class="s muted">${cmp(S.expense,P.expense)}</div></div>
+      <div class="kpi"><div class="label">收入</div><div class="v inc">${fmtMoney(S.income)}</div><div class="s muted">${cmp(S.income,P.income)}</div></div>
+      <div class="kpi"><div class="label">結餘</div><div class="v ${left<0?'exp':''}">${fmtMoney(left)}</div><div class="s muted">${S.income>0?'收入的 '+fmtPct(left/S.income,false):'&nbsp;'}</div></div>
+      <div class="kpi"><div class="label">平均每天支出</div><div class="v">${fmtMoney(S.expense/days)}</div><div class="s muted">${+p.a>now?'&nbsp;':`以 ${days} 天計算`}</div></div>
+    </div></section>
+  <section class="card"><div class="card-h"><h2>收支走勢</h2><span class="muted sub2">轉帳不算收支</span></div><div class="chartbox" id="lf-bar"><canvas></canvas><div class="chartmsg" hidden>這段期間沒有收支紀錄。</div></div></section>
+  <section class="card"><div class="card-h"><h2>分類佔比</h2><div class="seg"><button class="${kind==='expense'?'on':''}" data-statkind="expense">支出</button><button class="${kind==='income'?'on':''}" data-statkind="income">收入</button></div></div>
+    ${rows.length?`<div class="alloc top"><div class="donut"><canvas id="lf-donut"></canvas></div><div class="ranks">${rankHTML(rows,tot)}</div></div>`:'<div class="muted">這段期間沒有紀錄。</div>'}</section>
+  <section class="card"><div class="card-h"><h2>生活淨資產走勢</h2><span class="muted sub2">不含投資與「不計入總資產」的帳戶</span></div><div class="chartbox" id="lf-net"><canvas></canvas><div class="chartmsg" hidden>這段期間還沒有資料。</div></div></section>
+  </div>`;
+}
+const axisOpts=()=>{const muted=cssv('--muted'),line=cssv('--line');return{x:{ticks:{maxTicksLimit:12,color:muted,maxRotation:0,autoSkip:true},grid:{display:false},border:{color:line}},y:{ticks:{color:muted,callback:v=>fmtCompact(v),maxTicksLimit:5},grid:{color:line},border:{display:false}}};};
+function drawStats(){
+  if(typeof Chart==='undefined')return;
+  const p=curPeriod(),n=p.unit==='year'?12:Math.round((p.b-p.a)/864e5);const E=Array(n).fill(0),I=Array(n).fill(0);
+  const idx=ts=>{const d=new Date(ts);return p.unit==='year'?d.getMonth():Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-p.a)/864e5);};
+  for(const f of lifeFlows())if(f.ts>=+p.a&&f.ts<+p.b&&ok(f.v))(f.kind==='expense'?E:I)[idx(f.ts)]+=f.v;
+  const labels=E.map((_,i)=>{if(p.unit==='year')return i+1+' 月';const d=new Date(p.a.getFullYear(),p.a.getMonth(),p.a.getDate()+i);return p.unit==='week'?`${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）`:`${d.getMonth()+1}/${d.getDate()}`;});
+  const bar=$('#lf-bar');
+  if(bar){if(![...E,...I].some(v=>v))$('.chartmsg',bar).hidden=false;
+    else charts['lf-bar']=new Chart($('canvas',bar).getContext('2d'),{type:'bar',data:{labels,datasets:[{label:'支出',data:E,backgroundColor:cssv('--red'),borderRadius:3},{label:'收入',data:I,backgroundColor:cssv('--green'),borderRadius:3}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'bottom',labels:{color:cssv('--muted'),boxWidth:10,boxHeight:10}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${fmtMoney(c.parsed.y)}`}}},scales:axisOpts()}});}
+  drawDonut('lf-donut',catTotals(p,ui.statKind).map(r=>({name:r.c.name,v:r.v,color:r.color})));
+  const net=$('#lf-net'),T=lifeTrend(p);
+  if(net){if(!T)$('.chartmsg',net).hidden=false;
+    else{const col=cssv('--accent');charts['lf-net']=new Chart($('canvas',net).getContext('2d'),{type:'line',data:{labels:T.labels,datasets:[{data:T.values,borderColor:col,backgroundColor:col+'22',borderWidth:2,pointRadius:T.values.length<2?3:0,pointHoverRadius:4,fill:true,tension:.15}]},
+      options:{responsive:true,maintainAspectRatio:false,animation:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{displayColors:false,callbacks:{label:c=>fmtMoney(c.parsed.y)}}},scales:axisOpts()}});}}
+}
+
+/* ---------- 帳戶 ---------- */
+// 已經還清的借款、欠款預設收起來
+const settled=c=>(c.acct.kind==='lent'||c.acct.kind==='debt')&&Math.abs(c.bal)<0.005&&D.txns.some(t=>touches(t,c.acct.id));
+function lifeAcctCard({acct:a,bal,balB}){
+  const B=(act,l,c='')=>`<button class="btn sm ${c}" data-acctact="${act}" data-acct="${esc(a.id)}">${l}</button>`;
+  const k=a.kind,owe=owes(k);
+  const state=k==='lent'?(bal>0?'對方欠你':bal<0?'你多收了':'已還清'):owe?(bal<0?(k==='credit'?'未繳金額':'你欠'):bal>0?'溢繳':k==='credit'?'沒有未繳金額':'已還清'):'';
+  const acts=k==='lent'?B('collect','收回')+B('lend','再借出'):k==='debt'?B('repay','還款')+B('borrow','再借入'):k==='credit'?B('expense','記支出')+B('repay','繳款'):B('expense','記支出')+B('transfer','轉帳');
+  return`<div class="acct"><div class="ah">${icon(a.icon)}<span class="t"><b>${esc(a.name)}</b><small>${KINDS[k].n} · ${esc(a.currency)}</small></span>${a.exclude?'<span class="tag">不計入總資產</span>':''}</div>
+    <div class="bal ${bal<-1e-9?'neg':''}">${fmtMoney(bal,a.currency)}</div>
+    <div class="muted sub2">${[state,a.currency!==base()?'≈ '+fmtMoney(balB):''].filter(Boolean).join(' · ')||'&nbsp;'}</div>
+    <div class="acts">${acts}${B('adjust','調整','ghost')}<button class="btn sm ghost" data-nav="records" data-acct="${esc(a.id)}">明細</button><button class="btn sm ghost" data-editacct="${esc(a.id)}">編輯</button></div></div>`;
+}
+function accountsHTML(){
+  if(!accts('life').length)return lifeStartHTML();
+  const T=lifeTotals();const done=T.C.filter(settled),open=T.C.filter(c=>!settled(c));
+  const groups=[['現金與存款',['cash','bank','epay','other']],['信用卡',['credit']],['別人欠我',['lent']],['我欠別人',['debt']]];
+  return`<div class="stack"><section class="card hero"><div><div class="label">生活淨資產（換算 ${esc(base())}）</div><div class="big ${T.net<0?'neg':''}">${fmtMoney(T.net)}</div><div class="muted">不含投資板塊的帳戶與持倉。</div></div>
+    <div class="kpis kc${T.off.length?3:2}"><div class="kpi"><div class="label">資產</div><div class="v">${fmtMoney(T.assets)}</div></div><div class="kpi"><div class="label">負債</div><div class="v ${T.debts<0?'neg':''}">${fmtMoney(Math.abs(T.debts))}</div></div>${T.off.length?`<div class="kpi"><div class="label">不計入總資產</div><div class="v">${fmtMoney(T.offB)}</div></div>`:''}</div></section>
+  <section class="card"><div class="card-h"><h2>帳戶</h2><button class="btn sm primary" data-act="newLifeAccount">＋ 新增帳戶</button></div>
+    ${groups.map(([n,ks])=>{const l=open.filter(c=>ks.includes(c.acct.kind));return l.length?`<div class="ghead"><span>${n}</span><span class="num">${fmtMoney(sum(l,'balB'))}</span></div><div class="accts">${l.map(lifeAcctCard).join('')}</div>`:'';}).join('')}
+    ${done.length?`<div style="margin-top:14px"><label class="toggle"><input type="checkbox" id="settledTog" ${ui.showSettled?'checked':''}> 顯示已還清（${done.length}）</label></div>${ui.showSettled?`<div class="accts" style="margin-top:10px">${done.map(lifeAcctCard).join('')}</div>`:''}`:''}</section></div>`;
+}
+// 轉帳時另一邊的預設帳戶：同幣別優先，上次用過的排最前面
+function payAcct(cur,except){
+  const last=lastAcct();const l=accts('life').filter(a=>a.id!==except&&['cash','bank','epay'].includes(a.kind));
+  const score=a=>(a.currency===cur?2:0)+(a.id===last?1:0);
+  return l.sort((a,b)=>score(b)-score(a))[0]?.id;
+}
+function acctAction(act,id){
+  const a=acct(id);if(!a)return;const bal=book().cash[id]||0,other=payAcct(a.currency,id);
+  if(act==='expense')return openRecordModal({type:'expense',account:id});
+  if(act==='adjust')return openAdjustModal(a);
+  if(act==='transfer')return openRecordModal({type:'exchange',from:id,to:other});
+  if(act==='lend'||act==='repay'){const o=act==='repay'&&bal<0?conv(-bal,a.currency,acct(other)?.currency||a.currency):NaN;return openRecordModal({type:'exchange',from:other,to:id,amount:ok(o)?+o.toFixed(2):''});}
+  openRecordModal({type:'exchange',from:id,to:other,amount:act==='collect'&&bal>0?+bal.toFixed(2):''});
+}
+
+/* ---------- 類別 ---------- */
+function catsHTML(){
+  const n={};for(const t of D.txns)if(t.category)n[t.category]=(n[t.category]||0)+1;
+  const box=(k,l)=>{const cs=D.categories.filter(c=>c.type===k);return`<section class="card"><div class="card-h"><h2>${l}類別</h2><button class="btn sm" data-newcat="${k}">＋ 新增</button></div>${cs.map((c,i)=>`<div class="rec static">${icon(c.icon)}<span class="t"><b>${esc(c.name)}</b><small>${n[c.id]||0} 筆</small></span><span class="rowacts"><button class="btn sm ghost" data-catmove="${esc(c.id)}" data-n="-1" aria-label="上移" ${i?'':'disabled'}>↑</button><button class="btn sm ghost" data-catmove="${esc(c.id)}" data-n="1" aria-label="下移" ${i<cs.length-1?'':'disabled'}>↓</button><button class="btn sm ghost" data-catedit="${esc(c.id)}">編輯</button></span></div>`).join('')||'<div class="muted">還沒有類別。</div>'}</section>`;};
+  return`<div class="grid2 even">${box('expense','支出')}${box('income','收入')}</div>`;
+}
+function moveCat(id,n){
+  const i=D.categories.findIndex(c=>c.id===id);if(i<0)return;
+  let j=i+n;while(D.categories[j]&&D.categories[j].type!==D.categories[i].type)j+=n;
+  if(!D.categories[j])return;[D.categories[i],D.categories[j]]=[D.categories[j],D.categories[i]];commit();
+}
+const iconGrid=(id,sel)=>`<div class="icongrid" id="${id}" role="group" aria-label="圖示">${Object.entries(ICONS).filter(([k])=>!HIDDEN_ICONS.has(k)).map(([k,c])=>`<button type="button" class="${k===sel?'on':''}" data-icon="${k}" aria-pressed="${k===sel}">${c}</button>`).join('')}</div>`;
+function pickOn(box,b){$$('button',box).forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});}
+function openCatModal(c,type,done){
+  let ic=c?.icon||'box';const n=c?D.txns.filter(t=>t.category===c.id).length:0;
+  modal(c?'編輯類別':`新增${type==='income'?'收入':'支出'}類別`,`<form id="kf"><label class="field"><span>名稱</span><input class="inp" id="kName" required maxlength="20" value="${esc(c?.name||'')}" placeholder="例如：${type==='income'?'股利':'健身'}"></label>
+    <div class="field" style="margin-top:12px"><span>圖示</span>${iconGrid('kIcon',ic)}</div>
+    <div class="formacts">${c?'<button type="button" class="btn ghost danger" id="kDel" style="margin-right:auto">刪除</button>':''}<button type="button" class="btn ghost" data-close>取消</button><button class="btn primary">儲存</button></div></form>`,(m,close)=>{
+    $('#kIcon',m).addEventListener('click',e=>{const b=e.target.closest('[data-icon]');if(b){ic=b.dataset.icon;pickOn($('#kIcon',m),b);}});
+    $('#kDel',m)?.addEventListener('click',e=>{const b=e.currentTarget;
+      if(!b.dataset.sure){b.dataset.sure='1';b.textContent=n?`${n} 筆會變成未分類，確定刪除？`:'確定刪除？';return;}
+      for(const t of D.txns)if(t.category===c.id)t.category=null;
+      D.categories=D.categories.filter(x=>x.id!==c.id);close();toast('已刪除類別');commit();});
+    $('#kf',m).addEventListener('submit',e=>{e.preventDefault();const name=$('#kName',m).value.trim();if(!name)return;
+      const x=c&&D.categories.find(y=>y.id===c.id);let id=c?.id;
+      if(x){x.name=name;x.icon=ic;}else if(!c){id=uid();D.categories.push({id,type,name,icon:ic});}
+      close();commit();done?.(id);});
+  });
+}
+
+/* ---------- 記一筆 ---------- */
+const lastAcct=()=>{try{return localStorage.getItem('ledger-last-acct')||'';}catch{return'';}};
+function putTxn(t,ed){const i=ed?D.txns.findIndex(x=>x.id===ed.id):-1;if(i>=0)D.txns[i]=t;else D.txns.push(t);}
+function openRecordModal(opt={}){
+  const L=accts('life');
+  if(!L.length&&!opt.txn){toast('請先建立一個帳戶');openAccountModal(null,{scope:'life'});return;}
+  const ed=opt.txn,adj=ed&&(ed.type==='deposit'||ed.type==='withdraw');
+  let type=adj?'adjust':ed?.type||opt.type||'expense';
+  const pickCat={expense:null,income:null};const c0=ed?.category||opt.category;if(c0&&pickCat[type]!==undefined)pickCat[type]=c0;
+  const usable=L.filter(a=>a.kind!=='lent'&&a.kind!=='debt');
+  const def=ed?.account||opt.account||(L.some(a=>a.id===lastAcct())?lastAcct():(usable[0]||L[0])?.id);
+  const from=ed?.from||opt.from||def,to=ed?.to||opt.to||D.accounts.find(a=>a.id!==from&&a.scope==='life')?.id||D.accounts.find(a=>a.id!==from)?.id||from;
+  const amt0=ed?(adj&&ed.type==='withdraw'?-ed.amount:ed.amount??ed.amountOut):opt.amount??'';
+  // 舊紀錄同幣別但轉出、轉入金額不同：保留兩個金額，不要默默改成一樣
+  const diff=ed?.type==='exchange'&&+ed.amountIn!==+ed.amountOut;let inManual=ed?.type==='exchange';
+  const types=[['expense','支出'],['income','收入'],['exchange','轉帳'],...(adj?[['adjust','餘額調整']]:[])];
+  modal(ed?'編輯紀錄':'記一筆',`<div class="seg wide" id="rType">${types.map(([k,l])=>`<button type="button" data-t="${k}" class="${k===type?'on':''}">${l}</button>`).join('')}</div>
+  <form id="rf" class="form" novalidate>
+    <label class="field full"><span><span id="rAmtLab">金額</span><span id="rCur" class="num"></span></span><input class="inp num bigamt" id="rAmt" type="number" step="any" inputmode="decimal" placeholder="0" value="${esc(amt0)}"></label>
+    <div class="field full cat"><span>類別 <button type="button" class="linkbtn" id="rNewCat">＋ 新類別</button></span><div class="tiles small" id="rCats"></div></div>
+    <label class="field one"><span>帳戶</span><select class="sel" id="rA">${aOpts(def,false,'life')}</select></label>
+    <label class="field ex"><span>從</span><select class="sel" id="rFrom">${aOptsAll(from)}</select></label>
+    <label class="field ex"><span>到</span><select class="sel" id="rTo">${aOptsAll(to)}</select></label>
+    <label class="field ex" id="rInBox"><span><span id="rInLab">轉入金額</span> <button type="button" class="linkbtn" id="rAuto">依匯率</button></span><input class="inp num" id="rIn" type="number" step="any" min="0" inputmode="decimal" value="${esc(ed?.amountIn??'')}"><span class="hint" id="rRate"></span></label>
+    <label class="field ex"><span>手續費（選填，算支出）</span><input class="inp num" id="rFee" type="number" step="any" min="0" inputmode="decimal" placeholder="0" value="${esc(ed?.fee||'')}"></label>
+    ${dtField('rDate',toLocalInput(ed?.date),'日期')}
+    <label class="field"><span>備註（選填）</span><input class="inp" id="rNote" maxlength="300" value="${esc(ed?.note||'')}" placeholder="例如：午餐"></label>
+    <div class="muted sub2 ex" style="grid-column:1/-1">帳戶之間移動錢用轉帳，例如提款、繳卡費、還錢、轉去投資，不會算成收入或支出。</div>
+    <div class="err" id="rErr" style="grid-column:1/-1" role="alert"></div>
+    <div class="formacts" style="grid-column:1/-1">${ed?'<button type="button" class="btn ghost danger" id="rDel" style="margin-right:auto">刪除</button><button type="button" class="btn ghost" data-close>取消</button>':'<button type="button" class="btn" id="rMore">儲存，再記一筆</button>'}<button class="btn primary">儲存</button></div>
+  </form>`,(m,close)=>{
+    const g=id=>$('#'+id,m),cur=id=>acct(id)?.currency||base();
+    const drawCats=()=>{const cs=D.categories.filter(c=>c.type===type);
+      g('rCats').innerHTML=cs.map(c=>`<button type="button" class="tile ${pickCat[type]===c.id?'on':''}" data-cat="${esc(c.id)}" aria-pressed="${pickCat[type]===c.id}">${icon(c.icon)}<span>${esc(c.name)}</span></button>`).join('')||'<span class="muted">還沒有類別，可以按右上角新增。</span>';};
+    function sync(){
+      const ex=type==='exchange';$$('.ex',m).forEach(x=>x.hidden=!ex);$('.one',m).hidden=ex;$('.cat',m).hidden=pickCat[type]===undefined;
+      if(type==='adjust')g('rAmt').removeAttribute('inputmode');else g('rAmt').setAttribute('inputmode','decimal');
+      g('rAmtLab').textContent=type==='adjust'?'調整金額（減少填負數）':ex?'轉出金額':'金額';
+      const ca=cur(ex?g('rFrom').value:g('rA').value);g('rCur').textContent=ca;
+      if(ex){const cb=cur(g('rTo').value);g('rInBox').hidden=ca===cb&&!(diff&&inManual);g('rInLab').textContent=`轉入金額（${cb}）`;
+        if(!inManual){const a=+g('rAmt').value||0,v=conv(a,ca,cb);g('rIn').value=a&&ok(v)?(ca===cb?a:+v.toFixed(DEC0.has(cb)?0:2)):'';}
+        const a=+g('rAmt').value,b=+g('rIn').value;g('rRate').textContent=ca!==cb&&a&&b?`1 ${ca} = ${fmtQty(+(b/a).toPrecision(6))} ${cb}`:'';}
+    }
+    $$('#rType button',m).forEach(b=>b.addEventListener('click',()=>{type=b.dataset.t;pickOn(g('rType'),b);g('rErr').textContent='';drawCats();sync();}));
+    g('rCats').addEventListener('click',e=>{const b=e.target.closest('[data-cat]');if(b){pickCat[type]=b.dataset.cat;pickOn(g('rCats'),b);g('rErr').textContent='';}});
+    g('rNewCat').addEventListener('click',()=>{const k=type;openCatModal(null,k,id=>{pickCat[k]=id;drawCats();});});
+    ['rFrom','rTo','rAmt'].forEach(id=>g(id).addEventListener('input',()=>{inManual=false;sync();}));
+    g('rA').addEventListener('input',sync);
+    g('rIn').addEventListener('input',()=>{inManual=true;sync();});
+    g('rAuto').addEventListener('click',()=>{inManual=false;sync();});
+    g('rDel')?.addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='確定刪除？';return;}
+      D.txns=D.txns.filter(x=>x.id!==ed.id);close();toast('已刪除');commit();});
+    function store(){
+      const err=g('rErr');err.textContent='';const bad=(s,id)=>{err.textContent=s;if(id)g(id).focus();return false;};
+      const amt=+g('rAmt').value;
+      if(type==='adjust'?!amt:!(amt>0))return bad(type==='adjust'?'請填調整金額，不能是 0。':'請填大於 0 的金額。','rAmt');
+      const date=dtISO(g('rDate'),ed?.date);if(!date)return bad('請填日期和時間（時間例如 14:30）。');
+      const t={id:ed?.id||uid(),seq:0,type,date,note:g('rNote').value.trim()};
+      if(type==='exchange'){t.from=g('rFrom').value;t.to=g('rTo').value;
+        if(t.from===t.to)return bad(D.accounts.length<2?'轉帳需要兩個帳戶，請先到「帳戶」再新增一個。':'「從」和「到」不能是同一個帳戶。');
+        t.amountOut=amt;t.amountIn=+g('rIn').value;t.fee=Math.max(0,+g('rFee').value||0);
+        if(!(t.amountIn>0))return bad('請填轉入金額。','rIn');}
+      else if(type==='adjust'){t.type=amt>0?'deposit':'withdraw';t.account=g('rA').value;t.amount=Math.abs(amt);}
+      else{t.account=g('rA').value;t.amount=amt;t.category=pickCat[type];
+        if(!t.category&&!ed&&D.categories.some(c=>c.type===type))return bad('請選一個類別。');
+        try{localStorage.setItem('ledger-last-acct',t.account);}catch{}}
+      t.seq=ed?.seq??D.seq++;putTxn(t,ed);commit();return true;
+    }
+    g('rf').addEventListener('submit',e=>{e.preventDefault();if(store()){close();toast(ed?'已更新':'已記錄');}});
+    g('rMore')?.addEventListener('click',()=>{if(!store())return;toast('已記錄，可以繼續記下一筆');g('rAmt').value='';g('rNote').value='';g('rFee').value='';inManual=false;sync();g('rAmt').focus();});
+    drawCats();sync();
+  });
+}
+
+/* ---------- 新增／編輯帳戶 ---------- */
+function openAccountModal(a,o={}){
+  const mine=a?D.txns.filter(t=>touches(t,a.id)):[];const used=mine.length>0;
+  const lock=mine.some(t=>t.symbol)?'invest':mine.some(t=>t.type==='expense'||t.type==='income')?'life':'';
+  let scope=a?.scope||o.scope||ui.board,kind=a?.kind||o.kind||KIND_BY[scope][0],ic=a?.icon||KINDS[kind].icon,icSet=!!a,exSet=!!a;
+  modal(a?'編輯帳戶':'新增帳戶',`<form id="af" class="form">
+    <div class="field full"><span>種類</span><div class="tiles small" id="aKinds"></div><span class="hint" id="aKindHint"></span></div>
+    <label class="field"><span>名稱</span><input class="inp" id="aName" required maxlength="40" value="${esc(a?.name||'')}"></label>
+    <label class="field"><span>幣別</span><select class="sel" id="aCur" ${used?'disabled':''}>${curOpts(a?.currency||(D.accounts.length?base():'TWD'),!used)}</select>${used?'<span class="hint">已有紀錄，不能更改幣別</span>':''}</label>
+    <label class="field" id="aCurO" hidden><span>幣別代碼（3 個英文字母）</span><input class="inp" id="aCur2" maxlength="3" placeholder="例如 NZD" autocapitalize="characters"><span class="hint" id="aCurErr"></span></label>
+    ${a?'':`<label class="field full"><span id="aInitLab"></span><input class="inp num" id="aInit" type="number" step="any" placeholder="0"><span class="hint" id="aInitHint"></span></label>
+    <label class="field full" id="aLinkBox"><span id="aLinkLab"></span><select class="sel" id="aLink"></select></label>`}
+    <div class="field full"><span>圖示</span>${iconGrid('aIcon',ic)}</div>
+    <label class="check full"><input type="checkbox" id="aEx" ${a?.exclude?'checked':''}><span><b>不計入總資產</b><small>餘額照常記錄，但不會算進總資產、負債與資產走勢。適合別人欠你的錢或代墊款。</small></span></label>
+    <label class="field full"><span>放在哪個板塊</span><select class="sel" id="aScope" ${lock?'disabled':''}><option value="life" ${scope==='life'?'selected':''}>生活記帳</option><option value="invest" ${scope==='invest'?'selected':''}>投資</option></select><span class="hint">${lock?`已經有${lock==='invest'?'買賣或配息':'收支'}紀錄，不能換板塊。`:'兩邊的資產、統計與走勢各自計算。'}</span></label>
+    <div class="formacts" style="grid-column:1/-1">${a&&!used?'<button type="button" class="btn ghost danger" id="aDel" style="margin-right:auto">刪除帳戶</button>':''}<button type="button" class="btn ghost" data-close>取消</button><button class="btn primary">${a?'儲存':'建立'}</button></div></form>`,(m,close)=>{
+    const g=id=>$('#'+id,m);
+    function sync(){
+      const K=KINDS[kind];
+      g('aKinds').innerHTML=KIND_BY[scope].map(k=>`<button type="button" class="tile ${k===kind?'on':''}" data-kind="${k}" aria-pressed="${k===kind}">${icon(KINDS[k].icon)}<span>${KINDS[k].n}</span></button>`).join('');
+      g('aKindHint').textContent=K.hint;g('aName').placeholder='例如：'+K.ex;
+      if(!icSet){ic=K.icon;pickOn(g('aIcon'),$(`[data-icon="${ic}"]`,g('aIcon')));}
+      if(!exSet)g('aEx').checked=kind==='lent';
+      if(a)return;
+      g('aInitLab').textContent=K.init||'目前餘額';g('aInitHint').textContent=owes(kind)?'直接填欠款金額，會自動記成負數。沒有就留空。':kind==='lent'?'':'可以填負數。沒有就留空。';
+      // 借出、借入的錢如果是從某個帳戶進出，直接記成轉帳，兩邊餘額一起更新
+      const c=g('aCur').value,link=kind==='lent'||kind==='debt';g('aLinkBox').hidden=!link;
+      if(link){const keep=g('aLink').value;g('aLinkLab').textContent=kind==='lent'?'這筆錢從哪個帳戶借出？':'借來的錢存進哪個帳戶？';
+        g('aLink').innerHTML='<option value="">不連動，只記錄金額</option>'+accts(scope).filter(x=>x.currency===c).map(x=>`<option value="${esc(x.id)}" ${x.id===keep?'selected':''}>${esc(x.name)}</option>`).join('');}
+    }
+    g('aKinds').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(b){kind=b.dataset.kind;sync();}});
+    g('aIcon').addEventListener('click',e=>{const b=e.target.closest('[data-icon]');if(b){ic=b.dataset.icon;icSet=true;pickOn(g('aIcon'),b);}});
+    g('aEx').addEventListener('change',()=>{exSet=true;});
+    g('aScope').addEventListener('change',()=>{scope=g('aScope').value;if(!KIND_BY[scope].includes(kind))kind=KIND_BY[scope][0];sync();});
+    g('aDel')?.addEventListener('click',()=>{D.accounts=D.accounts.filter(x=>x.id!==a.id);close();commit();});
+    g('aCur').addEventListener('change',()=>{const x=g('aCur').value==='*';g('aCurO').hidden=!x;if(x)g('aCur2').focus();sync();});
+    g('af').addEventListener('submit',e=>{e.preventDefault();
+      const name=g('aName').value.trim();if(!name){g('aName').focus();return;}
+      const c2=g('aCur2').value.trim().toUpperCase();
+      if(g('aCur').value==='*'&&!/^[A-Z]{3}$/.test(c2)){g('aCurErr').textContent='請輸入 3 個英文字母，例如 NZD';g('aCur2').focus();return;}
+      const cur=g('aCur').value==='*'?c2:g('aCur').value;const v={name,scope,kind,icon:ic,exclude:g('aEx').checked};
+      if(a){const ca=acct(a.id);if(ca){Object.assign(ca,v);if(!used)ca.currency=cur;}}
+      else{const na={id:uid(),currency:cur,...v};D.accounts.push(na);
+        const n=+g('aInit').value||0,x=owes(kind)?-Math.abs(n):n;const link=g('aLinkBox').hidden?'':g('aLink').value;
+        const t={id:uid(),date:new Date().toISOString()};
+        if(x&&link&&(kind==='debt'||x>0))D.txns.push({...t,seq:D.seq++,type:'exchange',from:kind==='lent'?link:na.id,to:kind==='lent'?na.id:link,amountOut:Math.abs(x),amountIn:Math.abs(x),fee:0,note:KINDS[kind].n});
+        else if(x)D.txns.push({...t,seq:D.seq++,type:x>0?'deposit':'withdraw',account:na.id,amount:Math.abs(x),note:'期初餘額'});}
+      if(ui.board!==scope)toast(`帳戶放在「${scope==='life'?'記帳':'投資'}」板塊`);
+      close();commit();if(!FX[cur])refresh();});
     sync();
   });
+}
+// 餘額和實際不同時直接填實際數字，差額記成「餘額調整」，不算收入或支出
+function openAdjustModal(a){
+  const bal=book().cash[a.id]||0,owe=owes(a.kind)&&bal<=0,show=+(owe?-bal:bal).toFixed(4);
+  modal(`調整餘額：${a.name}`,`<form id="jf"><label class="field"><span>${owe?'實際欠款金額':'實際餘額（可填負數）'}<span class="num">${esc(a.currency)}</span></span><input class="inp num bigamt" id="jV" type="number" step="any" value="${show}" required></label>
+    <div class="summary" style="margin-top:12px" id="jS"></div><p class="hint muted sub2">差額會記成「餘額調整」，不算收入或支出。</p>
+    <div class="formacts"><button type="button" class="btn ghost" data-close>取消</button><button class="btn primary">儲存</button></div></form>`,(m,close)=>{
+    const val=()=>{const n=+$('#jV',m).value||0;return owe?-Math.abs(n):n;};
+    const diff=()=>+(val()-bal).toFixed(8);
+    const sync=()=>{$('#jS',m).innerHTML=`<span class="num">${fmtMoney(bal,a.currency)} → <b>${fmtMoney(val(),a.currency)}</b></span><span class="num muted">差額 ${fmtMoney(diff(),a.currency,true)}</span>`;};
+    $('#jV',m).addEventListener('input',sync);sync();
+    $('#jf',m).addEventListener('submit',e=>{e.preventDefault();const d=diff();
+      if($('#jV',m).value===''){$('#jV',m).focus();return;}
+      close();if(!d)return;
+      D.txns.push({id:uid(),seq:D.seq++,type:d>0?'deposit':'withdraw',date:new Date().toISOString(),account:a.id,amount:Math.abs(d),note:'餘額調整'});toast('已調整餘額');commit();});
+  });
+}
+function quickAccts(){
+  if(accts('life').length)return;
+  for(const[name,kind]of[['現金','cash'],['銀行存款','bank'],['信用卡','credit']])D.accounts.push({id:uid(),name,currency:base(),scope:'life',kind,icon:KINDS[kind].icon,exclude:false});
+  view={name:'accounts'};toast('已建立三個帳戶，按「調整」填入目前金額');commit();
+}
+function lifeHelp(){
+  return`<div class="tablewrap help"><table><thead><tr><th>情況</th><th>怎麼記</th></tr></thead><tbody>${[
+    ['買東西、吃飯','「＋ 記一筆」→ 支出，選付款的帳戶'],
+    ['刷信用卡','記支出，帳戶選信用卡。餘額會變成負數，就是還沒繳的金額'],
+    ['繳信用卡費','信用卡帳戶按「繳款」。這是轉帳，不會重複算成支出'],
+    ['提款、存錢、儲值','記「轉帳」，從哪個帳戶到哪個帳戶'],
+    ['借錢給別人','新增「別人欠我」帳戶，對方還錢時按「收回」'],
+    ['向別人借錢、貸款','新增「我欠別人」帳戶，還錢時按「還款」。利息另外記一筆支出'],
+    ['把錢轉去投資','記「轉帳」到投資帳戶，不算支出'],
+    ['餘額和實際不同','帳戶按「調整」填實際餘額，不算收入或支出'],
+    ['不想算進總資產的錢','編輯帳戶，勾選「不計入總資產」']].map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
 /* ====================== 匯出入 / 範例 ====================== */
@@ -1862,7 +2431,7 @@ function importJSON(e){
         <div class="formacts"><button type="button" class="btn ghost" data-close>取消</button><button type="button" class="btn primary danger" id="impOk">取代並匯入</button></div>`,(m,close)=>{
         $('#impOk',m).addEventListener('click',()=>{close();
           D=nd;
-          view={name:'overview'};toast(pr?'已匯入，但資料裡有超賣的紀錄：'+problemText(pr):'已匯入',pr?'err':'');commit();refresh();});
+          view=homeView();toast(pr?'已匯入，但資料裡有超賣的紀錄：'+problemText(pr):'已匯入',pr?'err':'');commit();refresh();});
       });
     }catch(err){toast('匯入失敗：'+err.message,'err');}
     e.target.value='';};
@@ -1870,9 +2439,12 @@ function importJSON(e){
 }
 function loadSample(){
   const d=blank();d.settings=D.settings;
-  const twd={id:uid(),name:'範例・台幣活存',currency:'TWD'},usd={id:uid(),name:'範例・複委託美元',currency:'USD'};
+  if(!isEmpty()){toast('已經有資料，不能載入範例','err');return;}
+  const twd={id:uid(),name:'範例・台股交割戶',currency:'TWD',scope:'invest',kind:'broker'},usd={id:uid(),name:'範例・複委託美元',currency:'USD',scope:'invest',kind:'broker'};
+  const la=(name,kind)=>({id:uid(),name:'範例・'+name,currency:'TWD',scope:'life',kind,exclude:kind==='lent'});
+  const cash=la('錢包','cash'),bank=la('薪轉戶','bank'),card=la('信用卡','credit'),friend=la('小明','lent');
   const lt={id:uid(),name:'範例・長期持有'},cr={id:uid(),name:'範例・加密貨幣'};
-  d.accounts=[twd,usd];d.portfolios=[lt,cr];
+  d.accounts=[twd,usd,cash,bank,card,friend];d.portfolios=[lt,cr];
   d.assets={
     '2330.TW':{symbol:'2330.TW',name:'Taiwan Semiconductor Manufacturing',currency:'TWD',type:'EQUITY'},
     '00679B.TWO':{symbol:'00679B.TWO',name:'Yuanta U.S. Treasury 20+ Year Bond ETF',currency:'TWD',type:'ETF'},
@@ -1894,9 +2466,21 @@ function loadSample(){
     ['transfer','2025-11-01T12:00',{symbol:'BTC-USD',qty:0.01,from:cr.id,to:lt.id,note:'範例：組合間轉移'}],
     ['dividend','2025-09-16T09:00',{portfolio:lt.id,symbol:'2330.TW',shares:1000,perShare:5,amount:5000,tax:0,account:twd.id,cashAmount:5000,note:'範例：現金股利'}],
   ];
+  // 記帳範例：最近 60 天，日期跟著今天走，本月與上月都有資料
+  const ago=(n,h)=>{const x=new Date();x.setDate(x.getDate()-n);x.setHours(h,0,0,0);return Math.min(+x,Date.now()-(60-n)*1000-h);};
+  tx.push(['deposit',ago(61,8),{account:cash.id,amount:6000,note:'期初餘額'}],['deposit',ago(61,8),{account:bank.id,amount:85000,note:'期初餘額'}],['exchange',ago(20,12),{from:bank.id,to:friend.id,amountOut:3000,amountIn:3000,fee:15,note:'聚餐代墊'}]);
+  for(let n=60;n>=0;n--){
+    const ex=(c,amount,a,h,note)=>tx.push(['expense',ago(n,h),{account:a.id,amount,category:c,note:note||'範例資料'}]);
+    ex('e-food',90+n*37%80,cash,12,'午餐');if(n%2)ex('e-food',140+n*53%160,card,18,'晚餐');if(n%3===0)ex('e-bus',30+n*7%40,cash,8);if(n%4===1)ex('e-drink',55+n%30,cash,15);
+    if(n%9===2)ex('e-daily',260+n*11%300,card,19);if(n%14===5)ex('e-shop',980+n*29%900,card,20);if(n%13===4)ex('e-fun',320+n*5%200,card,21);
+    if(n%10===0)tx.push(['exchange',ago(n,9),{from:bank.id,to:cash.id,amountOut:2000,amountIn:2000,fee:0,note:'提款'}]);
+    const day=new Date(ago(n,9)).getDate();
+    if(day===5){tx.push(['income',ago(n,10),{account:bank.id,amount:48000,category:'i-salary',note:'薪水'}]);ex('e-home',12000,bank,11,'房租');}
+    if(day===15)tx.push(['exchange',ago(n,10),{from:bank.id,to:card.id,amountOut:4000,amountIn:4000,fee:0,note:'繳信用卡'}]);
+  }
   d.txns=tx.map(([type,date,o])=>({id:uid(),seq:d.seq++,type,date:new Date(date).toISOString(),...o,note:o.note||'範例資料'}));
   if(loadError){toast('資料沒有讀取成功，請先重新開啟','err');return;}
-  D=d;view={name:'overview'};toast('已載入範例資料，可在設定頁清除');commit();refresh();
+  D=sanitizeData(d);view=homeView();toast('已載入範例資料，可在設定頁清除');commit();refresh();
 }
 
 /* ====================== 啟動 ====================== */
@@ -1921,7 +2505,10 @@ function heartbeat(){
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')ping();});
   addEventListener('pagehide',()=>{flushSave(true);try{navigator.sendBeacon('/api/bye');}catch{}});
 }
-(async()=>{await load();render();heartbeat();setupAuto();refresh();})();
+(async()=>{await load();
+  let bd=null;try{bd=localStorage.getItem('ledger-board');}catch{}
+  ui.board=bd==='life'||bd==='invest'?bd:(D.txns.some(t=>t.symbol)||D.portfolios.length?'invest':'life');view=homeView();
+  render();heartbeat();setupAuto();refresh();})();
 </script>
 </body>
 </html>

@@ -7,7 +7,7 @@
 | 電腦可攜版（Windows / macOS / Linux） | 單一執行檔，內嵌介面 | 執行檔旁的 `data/` |
 | 網站版（Oracle VM） | 同一個執行檔的網站模式（`pc/web.go`），Google 登入、多人各自一份資料 | `/var/lib/assetledger` |
 
-資料檔 `portfolio_data.json` 格式相同，用「設定 → 匯出／匯入 JSON」互通。
+資料檔 `portfolio_data.json` 格式相同，用「設定 → 匯出／匯入 JSON」互通。格式版本是 `index.html` 的 `DATA_VERSION`（目前為 2），新增舊版不認得的紀錄時要加 1：程式會拒絕用較舊的版本覆蓋較新的資料。
 
 ## 編譯
 
@@ -28,7 +28,7 @@ GOOS=linux GOARCH=arm64 go build -trimpath -ldflags "-s -w" -o assetledger-linux
 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags "-s -w" -o assetledger-linux-amd64 .
 ```
 
-- Windows 圖示與版本資訊在 `rsrc_windows_amd64.syso`，由 `res.rc` 用 `llvm-windres --target=pe-x86-64 -O coff` 產生。
+- Windows 圖示與版本資訊在 `rsrc_windows_amd64.syso`，由 `res.rc` 用 `llvm-windres --target=pe-x86-64 -O coff` 或 MSYS2 的 `windres -O coff` 產生。發布新版時，`res.rc` 和 `Info.plist` 的版本號要一起改。
 - `web/` 裡的 `install.sh`、`ledgerctl`、`README.txt` 也要複製到 `web/assetledger/`。部署方式看專案首頁的 [`README.md`](../README.md)。
 
 ## 執行選項

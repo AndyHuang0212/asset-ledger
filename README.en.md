@@ -2,9 +2,23 @@
 
 [繁體中文](README.md) | English
 
-A bookkeeping tool for tracking stocks, cryptocurrencies, and cash, with market data from Yahoo Finance. It comes as a portable desktop version and a web version, and both use the same data format.
+A tool for everyday bookkeeping and for tracking investments such as stocks and cryptocurrencies, with market data from Yahoo Finance. It comes as a portable desktop version and a web version, and both use the same data format.
 
 > `my-ledger.example.com` is an example; replace it with your own domain. The interface is in Traditional Chinese, so on-screen labels are shown in parentheses.
+
+## Features
+
+Bookkeeping and investments are two separate sections, each with its own total assets, statistics, and charts. Switch between them with 記帳 (Bookkeeping) / 投資 (Investments) at the top.
+
+| Section | What it covers |
+|---|---|
+| Bookkeeping (記帳) | Income, expenses, transfers (with optional fees), custom categories; weekly / monthly / yearly analysis: income and expense trend, category breakdown, comparison with the previous period, net worth trend |
+| Investments (投資) | Portfolios, trades, dividends, splits, currency exchange, profit and loss, charts |
+
+- Account types include cash, bank, credit card, e-wallet, money owed to you, and money you owe. You can pick an icon for each account, and balances can be negative.
+- Accounts marked "Exclude from total assets" (不計入總資產) are still recorded but are left out of totals and trends.
+- Transfers do not count as income or expenses. Record card purchases as expenses and card payments as transfers, so nothing is counted twice. For other cases, see Settings → 記帳怎麼記.
+- Updating from v1.0: existing accounts stay under Investments. To move an everyday account, edit it (編輯) and change its section to 生活記帳.
 
 ## What's Included
 
@@ -67,7 +81,7 @@ The script installs Caddy, obtains an HTTPS certificate, and sets up the service
 
 ## Moving Your Data
 
-On one side, use Settings → Export JSON (設定 → 匯出 JSON). On the other, use Settings → Import JSON (設定 → 匯入 JSON). Importing replaces the data currently stored there.
+On one side, use Settings → Export JSON (設定 → 匯出 JSON). On the other, use Settings → Import JSON (設定 → 匯入 JSON). Importing replaces the data currently stored there. Update both sides to v1.1.0 or later first: older versions do not recognize bookkeeping data and will lose it on import.
 
 ## Troubleshooting
 
@@ -76,6 +90,7 @@ On one side, use Settings → Export JSON (設定 → 匯出 JSON). On the other
 | `redirect_uri_mismatch` when signing in | The redirect URI in the Google client must match the site exactly. Wait a few minutes after changing it |
 | The site won't open | Check that the domain points to the VM and that ports 80 and 443 are open, then use the status and log commands listed by `sudo ledgerctl help` |
 | Prices aren't updating | Check your network connection. When market data can't be fetched, the last known price is shown |
+| "This screen is an old version" (這個畫面是舊版) appears when saving | Reload the page; for the desktop version, update the program |
 | "Failed to read data" (資料讀取失敗) appears | For the desktop version, see `AssetLedger-PC/README.txt` |
 
 ## Security Notes
